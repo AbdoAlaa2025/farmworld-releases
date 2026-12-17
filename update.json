@@ -1,9 +1,9 @@
 {
-  "version_code": 6,
-  "version_name": "0.4.0",
-  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.0/farmworld-v0.4.0-debug.apk",
-  "sha256": "b8e44307eeec04c933bdc0b5e2f6a0b2cc36e88f90b4cd30f8359dfb51421d97",
-  "size": 121713809,
+  "version_code": 7,
+  "version_name": "0.4.1",
+  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.1/farmworld-v0.4.1-debug.apk",
+  "sha256": "6c029c99d4d7a7d3f9a0ee25a64054fbf3bcae9534cf24940755b6764a4a77ce",
+  "size": 121726097,
   "published_at": "2026-12-17",
-  "notes_ar": "واجهة كاملة: شريط أدوات (زراعة/حصاد/سقاية/بيع شغالين، والباقي مقفول بسببه)، شريط سفلي، شريط جانبي، وزرار إيقاف فيه إعدادات الصوت والموسيقى واللغة. والمحاصيل بقت أملى وأغمق، والإطار الذهبي اتغيّر لإطار ناعم."
+  "notes_ar": "المتجر الكامل: ٩ أقسام، بحث، فلاتر (المستوى/السعر/المتاح)، كارت لكل منتج فيه السعر والمستوى المطلوب واللي عندك، وشاشة تفاصيل، وتأكيد قبل أي شراء. والشراء ذرّي: لو المخزون رفض، الفلوس بترجع."
 }
