@@ -1,9 +1,9 @@
 {
-  "version_code": 11,
-  "version_name": "0.4.5",
-  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.5/farmworld-v0.4.5-debug.apk",
-  "sha256": "c73413aac4009540570a7bf81605294ec5fcf02d7c345479a5558ab5fbfd5eb7",
-  "size": 121764420,
+  "version_code": 12,
+  "version_name": "0.4.6",
+  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.6/farmworld-v0.4.6-release.apk",
+  "sha256": "658e9a94727d497b0e999ee29ffdb8c6f6867b333d8fdf648f76088b1becb36f",
+  "size": 51837580,
   "published_at": "2026-12-17",
-  "notes_ar": "البريد والهدايا: ٤ رسايل فيها هدايا بتتستلم مرة واحدة، والمخزن لو رفض الهدية الفلوس بترجع. وشريط التقدم بقى فاضي تمامًا عند الصفر (مفيش أي جزء ملوّن)."
+  "notes_ar": "أول نسخة release موقّعة: الحجم ٥١.٨ ميجا بدل ١٢١.٧، وبقت شغالة على ARM64 و ARMv7 الاتنين. ومعاها أنظمة جديدة جوه اللعبة: شبكة أرض ٤×٤ بأربع بلاطات مقفولة بتتفتح بالمستوى والسعر، حظيرة الحيوانات (تغذية وإنتاج بيكمل واللعبة مقفولة)، والمصانع (مطحنة/مخبز/ألبان)، ومعاملات اقتصاد ذرّية بمنع التكرار."
 }
