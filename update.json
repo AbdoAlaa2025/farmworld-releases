@@ -1,9 +1,9 @@
 {
-  "version_code": 8,
-  "version_name": "0.4.2",
-  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.2/farmworld-v0.4.2-debug.apk",
-  "sha256": "a0ba2f6b71c98b19070f6b7e0f64d77133861a608a80470982deb40e99d61969",
-  "size": 121726097,
+  "version_code": 9,
+  "version_name": "0.4.3",
+  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.3/farmworld-v0.4.3-debug.apk",
+  "sha256": "6a862f983e4d10b64e6c472f34353b6ea8a80a22d5406045e686226f17654fe2",
+  "size": 121734289,
   "published_at": "2026-12-17",
-  "notes_ar": "قاعدة واحدة للخطوط: مفيش نص في الواجهة أصغر من ١٨، والنصوص اللي فيها أرقام أو عملة ٢٠. «عندك: ٠» بقت «مش عندك»، والسعر بقى «السعر: ١٦ عملة» عشان العملة تبان. وفيه اختبار جديد بيمشي على كل نصوص الواجهة ويفشل لو فيه نص أصغر من الحد."
+  "notes_ar": "شاشة المخزون كاملة: بحث، ترتيب (الاسم/الكمية/القيمة)، تابات (الكل/بذور/محاصيل/عناصر)، كارت لكل حاجة، وشاشة تفاصيل فيها الكمية اللي عايز تبيعها والقيمة الإجمالية قبل البيع."
 }
