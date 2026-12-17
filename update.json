@@ -1,9 +1,9 @@
 {
-  "version_code": 5,
-  "version_name": "0.3.2",
-  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.3.2/farmworld-v0.3.2-debug.apk",
-  "sha256": "3e015ee1004a56886221af953893222c0b79429da8b6b6051c95e6912308cd23",
-  "size": 148729854,
+  "version_code": 6,
+  "version_name": "0.4.0",
+  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.0/farmworld-v0.4.0-debug.apk",
+  "sha256": "b8e44307eeec04c933bdc0b5e2f6a0b2cc36e88f90b4cd30f8359dfb51421d97",
+  "size": 121713809,
   "published_at": "2026-12-17",
-  "notes_ar": "أشكال المحاصيل الحقيقية: ٨ عائلات شكل (نجيلي، ورقي، جذري، متسلق، طويل، شجيرة، أرضي، شجرة) لكل واحدة ٤ مراحل نمو، وأرض مزروعة بخطوط. وأيقونات مرسومة لكل عنصر في المخزون بدل المربعات. وكمان سقاية وتسميد."
+  "notes_ar": "واجهة كاملة: شريط أدوات (زراعة/حصاد/سقاية/بيع شغالين، والباقي مقفول بسببه)، شريط سفلي، شريط جانبي، وزرار إيقاف فيه إعدادات الصوت والموسيقى واللغة. والمحاصيل بقت أملى وأغمق، والإطار الذهبي اتغيّر لإطار ناعم."
 }
