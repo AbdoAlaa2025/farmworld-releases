@@ -1,9 +1,9 @@
 {
-  "version_code": 7,
-  "version_name": "0.4.1",
-  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.1/farmworld-v0.4.1-debug.apk",
-  "sha256": "6c029c99d4d7a7d3f9a0ee25a64054fbf3bcae9534cf24940755b6764a4a77ce",
+  "version_code": 8,
+  "version_name": "0.4.2",
+  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.2/farmworld-v0.4.2-debug.apk",
+  "sha256": "a0ba2f6b71c98b19070f6b7e0f64d77133861a608a80470982deb40e99d61969",
   "size": 121726097,
   "published_at": "2026-12-17",
-  "notes_ar": "المتجر الكامل: ٩ أقسام، بحث، فلاتر (المستوى/السعر/المتاح)، كارت لكل منتج فيه السعر والمستوى المطلوب واللي عندك، وشاشة تفاصيل، وتأكيد قبل أي شراء. والشراء ذرّي: لو المخزون رفض، الفلوس بترجع."
+  "notes_ar": "قاعدة واحدة للخطوط: مفيش نص في الواجهة أصغر من ١٨، والنصوص اللي فيها أرقام أو عملة ٢٠. «عندك: ٠» بقت «مش عندك»، والسعر بقى «السعر: ١٦ عملة» عشان العملة تبان. وفيه اختبار جديد بيمشي على كل نصوص الواجهة ويفشل لو فيه نص أصغر من الحد."
 }
