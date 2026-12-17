@@ -1,9 +1,9 @@
 {
-  "version_code": 9,
-  "version_name": "0.4.3",
-  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.3/farmworld-v0.4.3-debug.apk",
-  "sha256": "6a862f983e4d10b64e6c472f34353b6ea8a80a22d5406045e686226f17654fe2",
-  "size": 121734289,
+  "version_code": 10,
+  "version_name": "0.4.4",
+  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.4/farmworld-v0.4.4-debug.apk",
+  "sha256": "63d071f593d2f87fa77bfe465adde25bcc73b0ad894afec40a3640b9cfefec84",
+  "size": 121751336,
   "published_at": "2026-12-17",
-  "notes_ar": "شاشة المخزون كاملة: بحث، ترتيب (الاسم/الكمية/القيمة)، تابات (الكل/بذور/محاصيل/عناصر)، كارت لكل حاجة، وشاشة تفاصيل فيها الكمية اللي عايز تبيعها والقيمة الإجمالية قبل البيع."
+  "notes_ar": "المهام والإنجازات: ٦ مهام و٤ إنجازات بتقدم حقيقي من الحصاد والبيع والشراء، ولكل واحدة مكافأة بتتستلم مرة واحدة بس. وصيغة العملة اتوحدت في كل الشاشات («سعر البيع: ٥ عملة»، «عملاتك: ٢٦٠ عملة»)."
 }
