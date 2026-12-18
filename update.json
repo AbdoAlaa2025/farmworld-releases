@@ -1,9 +1,9 @@
 {
-  "version_code": 12,
-  "version_name": "0.4.6",
-  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.4.6/farmworld-v0.4.6-release.apk",
-  "sha256": "658e9a94727d497b0e999ee29ffdb8c6f6867b333d8fdf648f76088b1becb36f",
-  "size": 51837580,
-  "published_at": "2026-12-17",
-  "notes_ar": "أول نسخة release موقّعة: الحجم ٥١.٨ ميجا بدل ١٢١.٧، وبقت شغالة على ARM64 و ARMv7 الاتنين. ومعاها أنظمة جديدة جوه اللعبة: شبكة أرض ٤×٤ بأربع بلاطات مقفولة بتتفتح بالمستوى والسعر، حظيرة الحيوانات (تغذية وإنتاج بيكمل واللعبة مقفولة)، والمصانع (مطحنة/مخبز/ألبان)، ومعاملات اقتصاد ذرّية بمنع التكرار."
+  "version_code": 21,
+  "version_name": "0.7.6",
+  "apk_url": "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.7.6/farmworld-0.7.6-release.apk",
+  "sha256": "f8d96c7e724a62d89c472cbfb81461d345e4d4b8fa857274314e0a62a2a4346e",
+  "size": 58563675,
+  "published_at": "2026-12-18T00:54:02Z",
+  "notes_ar": "- Save backup: copy the farm as one text code and import it back (round-trip proved); version 0.7.6\n- Shop grain icon loses the stray arc; orders count reads 0 من 3 instead of a slash that flips\n- Publish 0.7.5 (vc20): experience number above the bar, checked at four fill levels\n- Experience number sits above the bar, verified at 0/40/99/100 percent; version 0.7.5\n- Publish 0.7.4: feed generated from the build (vc19), signed with the real release key\n- Version 0.7.4 (versionCode 19)\n- Field: camera pulled back so nothing is clipped, locks sit on their tiles, pond and trees inside the frame; nav build back to البناء\n- XP reads 40 من 100 instead of a slash that flips in Arabic; nav build matches إنشاء\n- Latin digits across the UI: the Arabic-Indic zero reads as a dot at UI sizes; tool.build renamed to إنشاء\n- Bigger tool and nav bar labels: the sidebar words were the smallest text on screen\n- Main menu says continue farming when a save exists\n- Main menu never shows a failed update check; equal pause-panel padding"
 }
