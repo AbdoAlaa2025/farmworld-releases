@@ -283,3 +283,6 @@ WARNING: 221 ObjectDB instances were leaked at exit (run with `--verbose` for de
    at: cleanup (core/object/object.cpp:2609)
 ERROR: 2 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
+
+rc=0
+BUILD SUCCESSFUL
