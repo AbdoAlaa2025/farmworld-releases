@@ -1,0 +1,30 @@
+farmworld 0.9.21 (versionCode 56) — build and test log
+commit: 167dcb5
+apk_sha256: 24ea5044585f58277fd9bf5cffda1d4703a938237d1ec6f1ca96af4f9b4bf6b5
+apk_size: 63893381
+tests_cmd: godot --headless --path . --script res://tests/run_tests.gd
+build_cmd: scripts/build_android_release.sh <baseline> 56 0.9.21 <out.apk>
+baked_texture_check: 0 of 262144 pixels differ, 5 .res files
+----- test + build output -----
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1957 assertions, 0 failures ===
+BUILD WARNING: these files differ from the commit and are NOT in the APK: ["tests/unit/test_await_timeouts.gd.uid", "tools/bake_soil_textures.gd.uid", "tools/verify_baked.gd.uid"]
+Runtime image imports preserved: 245; current build: 245
+versionCode            56 (want 56)
+versionName            0.9.21 (want 0.9.21)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 24ea5044585f58277fd9bf5cffda1d4703a938237d1ec6f1ca96af4f9b4bf6b5
+size                   63893381
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 167dcb5
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.9.21-vc56.apk
+----- end -----
+
+rc=0
+BUILD SUCCESSFUL
