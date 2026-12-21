@@ -1,0 +1,22 @@
+# proof for 0.10.15 (vc74) — 2026-12-21T20:18:24Z
+=== summary: 222 tests, 1984 assertions, 0 failures ===
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1991 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            74 (want 74)
+versionName            0.10.15 (want 0.10.15)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 1a1a21f67a82e2d2aa65f329b983b2a9eff6d4faca335dcd0895fada807fa4fa
+size                   63688581
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 9ce879a
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.15-vc74.apk
+BUILD SUCCESSFUL
