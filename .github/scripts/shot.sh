@@ -13,29 +13,26 @@ adb shell wm size reset || true
 adb shell wm density reset || true
 adb install -r app.apk || exit 1
 adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -4 | tee version.txt
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 || adb shell am start -W -n $PKG/com.godot.game.GodotApp
+# Launch, and if the launcher keeps the screen, force-stop and try again: a
+# stale intent or a home screen that will not yield costs the whole run.
 : > focus-poll.txt
-for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
-  F=$(adb shell dumpsys window | grep mCurrentFocus | head -1)
-  echo "$(date -u +%T) $F" >> focus-poll.txt
-  case "$F" in *farmworld*) break;; esac
-  # The launcher (or a system dialog) can take the screen back and the activity
-  # is then destroyed; ask for the app again instead of tapping a home screen.
-  # Only relaunch when the process is actually gone: a second launch intent
-  # while Godot is still starting makes the launcher force-quit its own
-  # instance (logcat: "Force quitting Godot instance" + SIG 9).
-  if [ $((i % 3)) = 0 ]; then
-    if [ -z "$(adb shell pidof $PKG | tr -d '\r')" ]; then
-      adb shell am start -n $PKG/com.godot.game.GodotApp >/dev/null 2>&1 || true
-    fi
-  fi
-  sleep 3
+FOCUSED=0
+for attempt in 1 2 3; do
+  adb shell am force-stop $PKG || true
+  sleep 2
+  adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    F=$(adb shell dumpsys window | grep mCurrentFocus | head -1)
+    echo "$(date -u +%T) try$attempt $F" >> focus-poll.txt
+    case "$F" in *farmworld*) FOCUSED=1; break;; esac
+    sleep 3
+  done
+  [ "$FOCUSED" = "1" ] && break
+  echo "$(date -u +%T) attempt $attempt did not get focus" >> focus-poll.txt
 done
-F=$(adb shell dumpsys window | grep mCurrentFocus | head -1)
-case "$F" in
-  *farmworld*) echo "$(date -u +%T) focus ok" >> focus-poll.txt ;;
-  *) echo "$(date -u +%T) FOCUS LOST: $F" >> focus-poll.txt ;;
-esac
+if [ "$FOCUSED" != "1" ]; then
+  echo "$(date -u +%T) FOCUS LOST after 3 attempts" >> focus-poll.txt
+fi
 sleep 14
 adb shell wm size | tee screen-size.txt
 adb shell wm density | tee -a screen-size.txt
