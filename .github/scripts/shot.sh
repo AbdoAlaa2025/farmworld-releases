@@ -23,6 +23,8 @@ sleep 14
 adb shell wm size | tee screen-size.txt
 adb shell wm density | tee -a screen-size.txt
 adb shell dumpsys input | head -30 > input-dump.txt || true
+adb shell uiautomator dump /sdcard/ui0.xml >/dev/null 2>&1 || true
+adb pull /sdcard/ui0.xml ui0.xml >/dev/null 2>&1 || true
 adb exec-out screencap -p > s0.png
 B0=$(sha256sum s0.png | cut -d' ' -f1)
 echo "base=$B0 $(date -u +%T)" | tee attempts.txt
@@ -35,6 +37,8 @@ if [ -n "$TAPS" ]; then
     adb shell input swipe "$x" "$y" "$x" "$y" 80
     echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt
     sleep 12
+    adb shell uiautomator dump "/sdcard/ui$i.xml" >/dev/null 2>&1 || true
+    adb pull "/sdcard/ui$i.xml" "ui$i.xml" >/dev/null 2>&1 || true
     adb exec-out screencap -p > "tap$i.png"
     H=$(sha256sum "tap$i.png" | cut -d' ' -f1)
     if [ "$H" = "$B0" ]; then
