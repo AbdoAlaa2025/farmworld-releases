@@ -47,8 +47,6 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: |
             set -x
-            # The runner hands each line to `sh -c` on its own, so every line here
-            # has to stand alone: no multi-line if/then/fi blocks.
             PKG=com.aladdinadv.farmworld
             adb shell settings put secure immersive_mode_confirmations confirmed || true
             adb shell settings put global hide_error_dialogs 1 || true
@@ -56,20 +54,28 @@ jobs:
             adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -4 | tee version.txt
             adb shell monkey -p com.aladdinadv.farmworld -c android.intent.category.LAUNCHER 1 || adb shell am start -W -n com.aladdinadv.farmworld/com.godot.game.GodotApp
             for i in 1 2 3 4 5 6 7 8 9 10 11 12; do F=$(adb shell dumpsys window | grep mCurrentFocus | head -1); echo "$F" | tee focus-poll.txt; case "$F" in *farmworld*) break;; esac; sleep 3; done
-            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee focus-before-tap.txt
-            grep -q farmworld focus-before-tap.txt && echo game-focused > focus-result.txt || { echo "FAIL: the game is not the focused window, so a tap means nothing"; echo not-focused > focus-result.txt; exit 1; }
-            sleep 5
-            adb exec-out screencap -p > shot-5-main.png
-            BEFORE=$(sha256sum shot-5-main.png | cut -d' ' -f1); echo "before=$BEFORE"
+            sleep 8
             adb shell wm size | tee screen-size.txt
-            adb shell input tap 1200 424
-            sleep 4;  adb exec-out screencap -p > shot-6-after-tap-4s.png
-            sleep 10; adb exec-out screencap -p > shot-7-after-tap-14s.png
-            sleep 11; adb exec-out screencap -p > shot-8-after-tap-25s.png
-            AFTER=$(sha256sum shot-8-after-tap-25s.png | cut -d' ' -f1); echo "after=$AFTER"
-            [ "$BEFORE" = "$AFTER" ] && echo tap-not-delivered > tap-result.txt || echo tap-delivered > tap-result.txt
+            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee focus-before-tap.txt
+            adb shell dumpsys input | head -30 > input-dump.txt || true
+            adb exec-out screencap -p > s0.png
+            B0=$(sha256sum s0.png | cut -d' ' -f1); echo "base=$B0" | tee attempts.txt
+            adb shell input swipe 800 283 800 283 80
+            sleep 4; adb exec-out screencap -p > s1-swipe-landscape.png
+            H1=$(sha256sum s1-swipe-landscape.png | cut -d' ' -f1); [ "$B0" = "$H1" ] && echo "swipe 800,283: no change" >> attempts.txt || echo "swipe 800,283: CHANGED" >> attempts.txt
+            adb shell input swipe 540 946 540 946 80
+            sleep 4; adb exec-out screencap -p > s2-swipe-portrait.png
+            H2=$(sha256sum s2-swipe-portrait.png | cut -d' ' -f1); [ "$H1" = "$H2" ] && echo "swipe 540,946: no change" >> attempts.txt || echo "swipe 540,946: CHANGED" >> attempts.txt
+            adb shell input swipe 1200 424 1200 424 80
+            sleep 4; adb exec-out screencap -p > s3-swipe-rotated.png
+            H3=$(sha256sum s3-swipe-rotated.png | cut -d' ' -f1); [ "$H2" = "$H3" ] && echo "swipe 1200,424: no change" >> attempts.txt || echo "swipe 1200,424: CHANGED" >> attempts.txt
+            adb shell input keyevent KEYCODE_DPAD_DOWN
+            adb shell input keyevent KEYCODE_ENTER
+            sleep 6; adb exec-out screencap -p > s4-dpad.png
+            H4=$(sha256sum s4-dpad.png | cut -d' ' -f1); [ "$H3" = "$H4" ] && echo "dpad down+enter: no change" >> attempts.txt || echo "dpad down+enter: CHANGED" >> attempts.txt
+            sleep 10; adb exec-out screencap -p > s5-later.png
             adb logcat -d | grep -E "\[App\]|STUCK" | tail -200 > app-log.txt || true
-            wc -l app-log.txt
+            cat attempts.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
