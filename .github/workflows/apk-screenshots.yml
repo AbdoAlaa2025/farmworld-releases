@@ -51,6 +51,10 @@ jobs:
             # immersive-mode hint) sit on top of the game in a screenshot: clear
             # them first so the picture shows the app, not the emulator.
             adb shell settings put secure immersive_mode_confirmations confirmed || true
+            # The emulator's launcher ANRs on a software GPU and its dialog lands on
+            # top of every screenshot and eats the taps: hide system error dialogs.
+            adb shell settings put global hide_error_dialogs 1 || true
+            adb shell am force-stop com.google.android.apps.nexuslauncher || true
             adb shell input keyevent KEYCODE_BACK || true
             adb install -r app.apk || exit 1
             adb shell pm list packages | grep -i "${{ inputs.pkg }}" || exit 1
