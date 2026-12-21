@@ -54,7 +54,7 @@ jobs:
             adb shell settings put global hide_error_dialogs 1 || true
             adb install -r app.apk || exit 1
             adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -4 | tee version.txt
-            adb shell am start -n com.aladdinadv.farmworld/com.godot.game.GodotAppLauncher || exit 1
+            adb shell monkey -p com.aladdinadv.farmworld -c android.intent.category.LAUNCHER 1 || adb shell am start -W -n com.aladdinadv.farmworld/com.godot.game.GodotApp
             for i in 1 2 3 4 5 6 7 8 9 10 11 12; do F=$(adb shell dumpsys window | grep mCurrentFocus | head -1); echo "$F" | tee focus-poll.txt; case "$F" in *farmworld*) break;; esac; sleep 3; done
             adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee focus-before-tap.txt
             grep -q farmworld focus-before-tap.txt && echo game-focused > focus-result.txt || { echo "FAIL: the game is not the focused window, so a tap means nothing"; echo not-focused > focus-result.txt; exit 1; }
