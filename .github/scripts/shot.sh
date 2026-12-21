@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Drives the installed game on the emulator and leaves screenshots behind.
+# Runs as a file, not as a YAML block: the runner executes a YAML `script`
+# line by line, so any multi-line if/for in it dies with "expecting fi".
+set -x
+PKG=com.aladdinadv.farmworld
+TAPS="${TAPS:-}"
+
+adb shell settings put secure immersive_mode_confirmations confirmed || true
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell wm size reset || true
+adb shell wm density reset || true
+adb install -r app.apk || exit 1
+adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -4 | tee version.txt
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 || adb shell am start -W -n $PKG/com.godot.game.GodotApp
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  F=$(adb shell dumpsys window | grep mCurrentFocus | head -1)
+  echo "$F" | tee focus-poll.txt
+  case "$F" in *farmworld*) break;; esac
+  sleep 3
+done
+sleep 14
+adb shell wm size | tee screen-size.txt
+adb shell wm density | tee -a screen-size.txt
+adb shell dumpsys input | head -30 > input-dump.txt || true
+adb exec-out screencap -p > s0.png
+B0=$(sha256sum s0.png | cut -d' ' -f1)
+echo "base=$B0 $(date -u +%T)" | tee attempts.txt
+
+if [ -n "$TAPS" ]; then
+  i=0
+  for tp in $(echo "$TAPS" | tr ';' ' '); do
+    i=$((i+1))
+    x=${tp%,*}; y=${tp#*,}
+    adb shell input swipe "$x" "$y" "$x" "$y" 80
+    echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt
+    sleep 12
+    adb exec-out screencap -p > "tap$i.png"
+    H=$(sha256sum "tap$i.png" | cut -d' ' -f1)
+    if [ "$H" = "$B0" ]; then
+      echo "$(date -u +%T) tap $i changed nothing" >> attempts.txt
+    else
+      echo "$(date -u +%T) tap $i changed the screen ($(echo "$H" | cut -c1-12))" >> attempts.txt
+    fi
+    adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1 >> attempts.txt
+  done
+fi
+
+for t in 1 2 3 4 5 6; do
+  sleep 8
+  adb exec-out screencap -p > "s5-later-$t.png"
+  echo "$(date -u +%T) shot s5-later-$t $(sha256sum s5-later-$t.png | cut -c1-12)" >> attempts.txt
+done
+adb shell pidof $PKG | tee pid-final.txt || echo "process gone" | tee pid-final.txt
+adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee focus-final.txt
+adb logcat -d > logcat-full.txt || true
+adb logcat -d | grep -E "\[App\]|STUCK|FATAL|AndroidRuntime" | tail -200 > app-log.txt || true
+cat attempts.txt
