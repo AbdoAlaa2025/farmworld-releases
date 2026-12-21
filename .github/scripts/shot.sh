@@ -60,3 +60,15 @@ adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee f
 adb logcat -d > logcat-full.txt || true
 adb logcat -d | grep -E "\[App\]|STUCK|FATAL|AndroidRuntime" | tail -200 > app-log.txt || true
 cat attempts.txt
+
+# A run only counts if the game actually reached the farm. The log is the app's
+# own evidence, so a screenshot that missed the button cannot pass as a success.
+# No tee on this check: the exit code is the verdict.
+if [ -n "$TAPS" ]; then
+  if grep -q "farm_shell._ready done" app-log.txt; then
+    echo "GATE: farm reached ($(grep -c 'farm_shell._ready done' app-log.txt) ready line(s))"
+  else
+    echo "GATE FAIL: the tap list ran but the farm never loaded" >&2
+    exit 1
+  fi
+fi
