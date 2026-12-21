@@ -13,6 +13,10 @@ on:
         description: 'Report label'
         required: false
         default: 'farmworld'
+      gpu:
+        description: 'Emulator GPU backend (swiftshader_indirect or angle_indirect)'
+        required: false
+        default: 'swiftshader_indirect'
 permissions:
   contents: read
 jobs:
@@ -44,7 +48,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-boot-timeout: 900
-          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ inputs.gpu }}
           script: |
             set -x
             PKG=com.aladdinadv.farmworld
