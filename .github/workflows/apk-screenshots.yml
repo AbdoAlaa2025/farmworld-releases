@@ -57,7 +57,9 @@ jobs:
             # game and eats the taps: kill it and disable it for this user.
             adb shell am force-stop com.google.android.apps.nexuslauncher || true
             adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
-            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+            # monkey mangles its arguments through the runner's shell: start the
+            # activity by name, the one the launcher uses.
+            adb shell am start -n com.aladdinadv.farmworld/com.godot.game.GodotAppLauncher || exit 1
             sleep 12
             adb shell input keyevent KEYCODE_BACK || true
             sleep 2
