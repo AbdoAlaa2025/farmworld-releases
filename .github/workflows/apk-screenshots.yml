@@ -56,6 +56,15 @@ jobs:
             sleep 5;  adb exec-out screencap -p > shot-3-boot.png
             sleep 8;  adb exec-out screencap -p > shot-4-main.png
             sleep 10; adb exec-out screencap -p > shot-5-main.png
+            # The father's report: «متابعة الزراعة» opens a loading card that never
+            # finishes. Tap the button where it sits on a 1080x2400 screen and keep
+            # watching for 25 seconds, with the log, so the stuck step is named.
+            adb shell input tap 540 946
+            sleep 3;  adb exec-out screencap -p > shot-6-after-tap-3s.png
+            sleep 9;  adb exec-out screencap -p > shot-7-after-tap-12s.png
+            sleep 13; adb exec-out screencap -p > shot-8-after-tap-25s.png
+            adb shell dumpsys activity activities | grep -i mResumedActivity | head -2 | tee resumed-after-tap.txt
+            adb logcat -d | grep -E "\[App\]|STUCK|Godot" | tail -120 > app-log.txt || true
             adb shell dumpsys activity activities | grep -i mResumedActivity | head -2 | tee resumed.txt
             adb logcat -d > logcat.txt || true
             ls -l shot-*.png
