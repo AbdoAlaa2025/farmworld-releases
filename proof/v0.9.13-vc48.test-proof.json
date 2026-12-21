@@ -1,0 +1,11 @@
+{
+  "project": "farmworld",
+  "commit": "183526c",
+  "version_code": 48,
+  "version_name": "0.9.13",
+  "tests_rc": 0,
+  "tests_command": "godot --headless --path . --script res://tests/run_tests.gd",
+  "summary": "215 tests, 1918 assertions, 0 failures",
+  "ran_at": "2026-12-21T08:51:58Z",
+  "dirty_files": []
+}
