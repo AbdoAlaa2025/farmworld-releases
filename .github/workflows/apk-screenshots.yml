@@ -47,38 +47,46 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: |
             set -x
-            # The emulator's own dialogs («Pixel Launcher isn't responding», the
-            # immersive-mode hint) sit on top of the game in a screenshot: clear
-            # them first so the picture shows the app, not the emulator.
+            PKG="${{ inputs.pkg }}"
             adb shell settings put secure immersive_mode_confirmations confirmed || true
-            # The emulator's launcher ANRs on a software GPU and its dialog lands on
-            # top of every screenshot and eats the taps: hide system error dialogs.
             adb shell settings put global hide_error_dialogs 1 || true
-            adb shell am force-stop com.google.android.apps.nexuslauncher || true
-            adb shell input keyevent KEYCODE_BACK || true
             adb install -r app.apk || exit 1
-            adb shell pm list packages | grep -i "${{ inputs.pkg }}" || exit 1
-            adb shell dumpsys package "${{ inputs.pkg }}" | grep -E "versionCode|versionName" | head -4 | tee version.txt
-            adb shell monkey -p "${{ inputs.pkg }}" -c android.intent.category.LAUNCHER 1
+            adb shell pm list packages | grep -i "$PKG" || exit 1
+            adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName" | head -4 | tee version.txt
+            # The launcher is not needed here and its ANR dialog lands on top of the
+            # game and eats the taps: kill it and disable it for this user.
+            adb shell am force-stop com.google.android.apps.nexuslauncher || true
+            adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+            sleep 12
             adb shell input keyevent KEYCODE_BACK || true
-            sleep 2;  adb exec-out screencap -p > shot-1-boot.png
-            sleep 3;  adb exec-out screencap -p > shot-2-boot.png
-            sleep 5;  adb exec-out screencap -p > shot-3-boot.png
-            adb shell input keyevent KEYCODE_BACK || true
-            sleep 8;  adb exec-out screencap -p > shot-4-main.png
-            sleep 10; adb exec-out screencap -p > shot-5-main.png
-            # The father's report: «متابعة الزراعة» opens a loading card that never
-            # finishes. Tap the button where it sits on a 1080x2400 screen and keep
-            # watching for 25 seconds, with the log, so the stuck step is named.
+            sleep 2
+            adb exec-out screencap -p > shot-5-main.png
+            # 1) A tap only means something if the game is the window with focus.
+            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee focus-before-tap.txt
+            if ! grep -q "$PKG" focus-before-tap.txt; then
+              echo "FAIL: the game is not the focused window — a tap would land somewhere else, so there is no result to read"
+              exit 1
+            fi
+            # 2) Tap «متابعة الزراعة» where it sits on a 1080x2400 screen.
+            BEFORE=$(sha256sum shot-5-main.png | cut -d' ' -f1)
             adb shell input tap 540 946
-            sleep 3;  adb exec-out screencap -p > shot-6-after-tap-3s.png
-            sleep 9;  adb exec-out screencap -p > shot-7-after-tap-12s.png
-            sleep 13; adb exec-out screencap -p > shot-8-after-tap-25s.png
-            adb shell dumpsys activity activities | grep -i mResumedActivity | head -2 | tee resumed-after-tap.txt
-            adb logcat -d | grep -E "\[App\]|STUCK|Godot" | tail -120 > app-log.txt || true
-            adb shell dumpsys activity activities | grep -i mResumedActivity | head -2 | tee resumed.txt
-            adb logcat -d > logcat.txt || true
-            ls -l shot-*.png
+            sleep 4;  adb exec-out screencap -p > shot-6-after-tap-4s.png
+            sleep 10; adb exec-out screencap -p > shot-7-after-tap-14s.png
+            sleep 11; adb exec-out screencap -p > shot-8-after-tap-25s.png
+            AFTER=$(sha256sum shot-8-after-tap-25s.png | cut -d' ' -f1)
+            # 3) A screen that did not change at all means the tap never arrived:
+            #    say so instead of reading it as "the game hangs".
+            if [ "$BEFORE" = "$AFTER" ]; then
+              echo "TAP NOT DELIVERED: the screen is byte-identical before and after the tap ($BEFORE)"
+              echo "tap-not-delivered" > tap-result.txt
+            else
+              echo "tap changed the screen: $BEFORE -> $AFTER"
+              echo "tap-delivered" > tap-result.txt
+            fi
+            adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee focus-after-tap.txt
+            adb logcat -d | grep -E "\[App\]|STUCK" | tail -200 > app-log.txt || true
+            wc -l app-log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
