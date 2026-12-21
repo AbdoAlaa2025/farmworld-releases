@@ -63,7 +63,7 @@ jobs:
             adb shell dumpsys input | head -30 > input-dump.txt || true
             adb exec-out screencap -p > s0.png
             B0=$(sha256sum s0.png | cut -d' ' -f1); echo "base=$B0 $(date -u +%T)" | tee attempts.txt
-            adb shell input swipe 800 283 800 283 80; echo "$(date -u +%T) pressed 800,283" >> attempts.txt
+            adb shell input swipe 540 601 540 601 80; echo "$(date -u +%T) pressed 800,283" >> attempts.txt
             sleep 3; adb exec-out screencap -p > s1-swipe-landscape.png
             H1=$(sha256sum s1-swipe-landscape.png | cut -d' ' -f1); [ "$B0" = "$H1" ] && echo "$(date -u +%T) swipe 800,283: no change" >> attempts.txt || echo "$(date -u +%T) swipe 800,283: CHANGED" >> attempts.txt
             adb shell input swipe 540 946 540 946 80; echo "$(date -u +%T) pressed 540,946" >> attempts.txt
