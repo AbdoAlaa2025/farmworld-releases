@@ -1,0 +1,23 @@
+# proof for 0.10.5 (vc64) — 2026-12-21T18:24:58Z
+=== summary: 222 tests, 1976 assertions, 0 failures ===
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1976 assertions, 0 failures ===
+BUILD WARNING: these files differ from the commit and are NOT in the APK: ["assets/textures/soil/soil_dirt_23.res", "scripts/world/soil_surface.gd"]
+Runtime image imports preserved: 245; current build: 245
+versionCode            64 (want 64)
+versionName            0.10.5 (want 0.10.5)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 200199d22dc4f81f17ad75e3da8d0be57cd277615f6d50f953b8e9a6c573f5e7
+size                   63909765
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: d87792c
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.5-vc64.apk
+BUILD SUCCESSFUL
