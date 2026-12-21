@@ -1,0 +1,71 @@
+name: apk-screenshots
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: 'APK to install on the emulator'
+        required: true
+      pkg:
+        description: 'Package name'
+        required: false
+        default: 'com.aladdinadv.farmworld'
+      label:
+        description: 'Report label'
+        required: false
+        default: 'farmworld'
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: fetch apk
+        run: |
+          curl -sSL --retry 3 -o app.apk "${{ inputs.apk_url }}"
+          ls -l app.apk
+          sha256sum app.apk | tee apk-sha.txt
+      - name: emulator screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            set -x
+            adb install -r app.apk || exit 1
+            adb shell pm list packages | grep -i "${{ inputs.pkg }}" || exit 1
+            adb shell dumpsys package "${{ inputs.pkg }}" | grep -E "versionCode|versionName" | head -4 | tee version.txt
+            adb shell monkey -p "${{ inputs.pkg }}" -c android.intent.category.LAUNCHER 1
+            sleep 2;  adb exec-out screencap -p > shot-1-boot.png
+            sleep 3;  adb exec-out screencap -p > shot-2-boot.png
+            sleep 5;  adb exec-out screencap -p > shot-3-boot.png
+            sleep 8;  adb exec-out screencap -p > shot-4-main.png
+            sleep 10; adb exec-out screencap -p > shot-5-main.png
+            adb shell dumpsys activity activities | grep -i mResumedActivity | head -2 | tee resumed.txt
+            adb logcat -d > logcat.txt || true
+            ls -l shot-*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apk-screenshots-${{ inputs.label }}
+          path: |
+            shot-*.png
+            apk-sha.txt
+            version.txt
+            resumed.txt
+            logcat.txt
