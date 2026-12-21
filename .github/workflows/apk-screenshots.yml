@@ -81,6 +81,9 @@ jobs:
         with:
           name: apk-screenshots-${{ inputs.label }}
           path: |
+            s*.png
+            attempts.txt
+            input-dump.txt
             shot-*.png
             apk-sha.txt
             version.txt
