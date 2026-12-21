@@ -14,12 +14,23 @@ adb shell wm density reset || true
 adb install -r app.apk || exit 1
 adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -4 | tee version.txt
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 || adb shell am start -W -n $PKG/com.godot.game.GodotApp
+: > focus-poll.txt
 for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   F=$(adb shell dumpsys window | grep mCurrentFocus | head -1)
-  echo "$F" | tee focus-poll.txt
+  echo "$(date -u +%T) $F" >> focus-poll.txt
   case "$F" in *farmworld*) break;; esac
+  # The launcher (or a system dialog) can take the screen back and the activity
+  # is then destroyed; ask for the app again instead of tapping a home screen.
+  if [ $((i % 3)) = 0 ]; then
+    adb shell am start -n $PKG/com.godot.game.GodotApp >/dev/null 2>&1 || true
+  fi
   sleep 3
 done
+F=$(adb shell dumpsys window | grep mCurrentFocus | head -1)
+case "$F" in
+  *farmworld*) echo "$(date -u +%T) focus ok" >> focus-poll.txt ;;
+  *) echo "$(date -u +%T) FOCUS LOST: $F" >> focus-poll.txt ;;
+esac
 sleep 14
 adb shell wm size | tee screen-size.txt
 adb shell wm density | tee -a screen-size.txt
@@ -45,13 +56,22 @@ if [ -n "$TAPS" ]; then
     adb shell input swipe "$x" "$y" "$x" "$y" 80
     echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt
     if [ -n "$BURST" ] && [ "$i" = "1" ]; then
+      # A screen recording gives real one-per-second frames; screencap on this
+      # emulator costs ~1.5 s a shot, so the still burst is the slower fallback.
+      adb shell screenrecord --time-limit "$((BURST + 4))" --bit-rate 3000000 /sdcard/burst.mp4 >/dev/null 2>&1 &
+      REC=$!
       b=0
       while [ "$b" -lt "$BURST" ]; do
         b=$((b+1))
-        sleep 1
         adb exec-out screencap -p > "burst$b.png"
         echo "$(date -u +%T) burst $b" >> attempts.txt
       done
+      wait $REC || true
+      adb pull /sdcard/burst.mp4 burst.mp4 >/dev/null 2>&1 || true
+      if [ -s burst.mp4 ] && command -v ffmpeg >/dev/null 2>&1; then
+        ffmpeg -loglevel error -y -i burst.mp4 -vf fps=1 -start_number 1 "vframe-%02d.png" || true
+        echo "$(date -u +%T) vframes $(ls vframe-*.png 2>/dev/null | wc -l)" >> attempts.txt
+      fi
     fi
     sleep 12
     adb shell uiautomator dump "/sdcard/ui$i.xml" >/dev/null 2>&1 || true

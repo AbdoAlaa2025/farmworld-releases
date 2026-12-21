@@ -68,6 +68,7 @@ jobs:
             s*.png
             tap*.png
             burst*.png
+            vframe-*.png
             ui*.xml
             attempts.txt
             input-dump.txt
