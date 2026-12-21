@@ -23,3 +23,6 @@ commit: 7ea615c
 signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
 APK: /workspace/farmworld/build/farmworld-0.9.17-vc52.apk
 ----- end -----
+
+rc=0
+BUILD SUCCESSFUL
