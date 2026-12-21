@@ -63,6 +63,7 @@ jobs:
           path: |
             s*.png
             tap*.png
+            ui*.xml
             attempts.txt
             input-dump.txt
             shot-*.png
