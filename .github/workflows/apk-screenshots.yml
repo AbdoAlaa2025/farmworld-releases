@@ -17,6 +17,10 @@ on:
         description: 'Emulator GPU backend (swiftshader_indirect or angle_indirect)'
         required: false
         default: 'swiftshader_indirect'
+      burst:
+        description: 'Seconds of one-shot-per-second captures after the first tap'
+        required: false
+        default: ''
       taps:
         description: 'Optional tap list, "x,y;x,y" in physical pixels; one shot after each'
         required: false
@@ -63,6 +67,7 @@ jobs:
           path: |
             s*.png
             tap*.png
+            burst*.png
             ui*.xml
             attempts.txt
             input-dump.txt

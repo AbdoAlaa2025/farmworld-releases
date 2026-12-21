@@ -5,6 +5,7 @@
 set -x
 PKG=com.aladdinadv.farmworld
 TAPS="${TAPS:-}"
+BURST="${BURST:-}"
 
 adb shell settings put secure immersive_mode_confirmations confirmed || true
 adb shell settings put global hide_error_dialogs 1 || true
@@ -43,6 +44,15 @@ if [ -n "$TAPS" ]; then
     x=${tp%,*}; y=${tp#*,}
     adb shell input swipe "$x" "$y" "$x" "$y" 80
     echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt
+    if [ -n "$BURST" ] && [ "$i" = "1" ]; then
+      b=0
+      while [ "$b" -lt "$BURST" ]; do
+        b=$((b+1))
+        sleep 1
+        adb exec-out screencap -p > "burst$b.png"
+        echo "$(date -u +%T) burst $b" >> attempts.txt
+      done
+    fi
     sleep 12
     adb shell uiautomator dump "/sdcard/ui$i.xml" >/dev/null 2>&1 || true
     adb pull "/sdcard/ui$i.xml" "ui$i.xml" >/dev/null 2>&1 || true
