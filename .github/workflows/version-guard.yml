@@ -12,7 +12,7 @@ on:
       apk_url:
         description: "لينك الـAPK المنشور"
         required: true
-        default: "https://farmworld-updates.pages.dev/update.json"
+        default: "https://github.com/AbdoAlaa2025/farmworld-releases/releases/download/v0.9.13-vc48/farmworld-0.9.13-vc48.apk"
       feed_url:
         description: "لينك ملف التحديث (اختياري) — لو اتحط، رقمه بيتقارن برقم الـAPK"
         required: false
