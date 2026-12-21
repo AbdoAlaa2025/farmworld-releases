@@ -1,0 +1,11 @@
+{
+  "project": "farmworld",
+  "commit": "99c641e",
+  "version_code": 51,
+  "version_name": "0.9.16",
+  "tests_rc": 0,
+  "tests_command": "godot --headless --path . --script res://tests/run_tests.gd",
+  "summary": "222 tests, 1957 assertions, 0 failures",
+  "apk_sha256": "38d7b3507a036d4a7f9e39a9a883f0db64880e5fe8abcdf4b3d08d519c11275b",
+  "dirty_files": []
+}

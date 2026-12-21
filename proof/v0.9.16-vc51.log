@@ -1,0 +1,27 @@
+farmworld 0.9.16 (versionCode 51) — build and test log
+commit: 99c641e
+apk_sha256: 38d7b3507a036d4a7f9e39a9a883f0db64880e5fe8abcdf4b3d08d519c11275b
+apk_size: 63311291
+tests_cmd: godot --headless --path . --script res://tests/run_tests.gd
+build_cmd: scripts/build_android_release.sh <baseline> 51 0.9.16 <out.apk>
+----- test + build output -----
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1957 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            51 (want 51)
+versionName            0.9.16 (want 0.9.16)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          947 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 38d7b3507a036d4a7f9e39a9a883f0db64880e5fe8abcdf4b3d08d519c11275b
+size                   63311291
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 99c641e
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.9.16-vc51.apk
+
+rc=0
+BUILD SUCCESSFUL
