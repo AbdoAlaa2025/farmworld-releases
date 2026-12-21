@@ -21,8 +21,13 @@ for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   case "$F" in *farmworld*) break;; esac
   # The launcher (or a system dialog) can take the screen back and the activity
   # is then destroyed; ask for the app again instead of tapping a home screen.
+  # Only relaunch when the process is actually gone: a second launch intent
+  # while Godot is still starting makes the launcher force-quit its own
+  # instance (logcat: "Force quitting Godot instance" + SIG 9).
   if [ $((i % 3)) = 0 ]; then
-    adb shell am start -n $PKG/com.godot.game.GodotApp >/dev/null 2>&1 || true
+    if [ -z "$(adb shell pidof $PKG | tr -d '\r')" ]; then
+      adb shell am start -n $PKG/com.godot.game.GodotApp >/dev/null 2>&1 || true
+    fi
   fi
   sleep 3
 done
