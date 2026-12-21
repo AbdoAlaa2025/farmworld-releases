@@ -1,0 +1,22 @@
+# proof for 0.10.9 (vc68) — 2026-12-21T19:17:09Z
+=== summary: 222 tests, 1983 assertions, 0 failures ===
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1983 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            68 (want 68)
+versionName            0.10.9 (want 0.10.9)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 beed446cbb0ff94399c55d072323dd3c145ee403a23bbeb6e84b6107d6812dad
+size                   63688581
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: e464d1f
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.9-vc68.apk
+BUILD SUCCESSFUL
