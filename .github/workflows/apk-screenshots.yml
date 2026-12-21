@@ -62,7 +62,7 @@ jobs:
             adb exec-out screencap -p > shot-5-main.png
             BEFORE=$(sha256sum shot-5-main.png | cut -d' ' -f1); echo "before=$BEFORE"
             adb shell wm size | tee screen-size.txt
-            adb shell input tap 800 283
+            adb shell input tap 1200 424
             sleep 4;  adb exec-out screencap -p > shot-6-after-tap-4s.png
             sleep 10; adb exec-out screencap -p > shot-7-after-tap-14s.png
             sleep 11; adb exec-out screencap -p > shot-8-after-tap-25s.png
