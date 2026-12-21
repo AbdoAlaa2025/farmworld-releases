@@ -1,0 +1,22 @@
+# proof for 0.10.10 (vc69) — 2026-12-21T19:20:53Z
+=== summary: 222 tests, 1983 assertions, 0 failures ===
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1983 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            69 (want 69)
+versionName            0.10.10 (want 0.10.10)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 9a8139788688d50d9eaf9b8e46d6235df8838ec74245abeb10aab90c7d7367e3
+size                   63688581
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 0fba409
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.10-vc69.apk
+BUILD SUCCESSFUL
