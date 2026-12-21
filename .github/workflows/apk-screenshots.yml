@@ -17,6 +17,10 @@ on:
         description: 'Emulator GPU backend (swiftshader_indirect or angle_indirect)'
         required: false
         default: 'swiftshader_indirect'
+      taps:
+        description: 'Optional tap list, "x,y;x,y" in physical pixels; one shot after each'
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -75,6 +79,17 @@ jobs:
             adb shell input keyevent KEYCODE_DPAD_DOWN; adb shell input keyevent KEYCODE_ENTER; echo "$(date -u +%T) pressed dpad" >> attempts.txt
             sleep 4; adb exec-out screencap -p > s4-dpad.png
             H4=$(sha256sum s4-dpad.png | cut -d' ' -f1); [ "$H3" = "$H4" ] && echo "$(date -u +%T) dpad: no change" >> attempts.txt || echo "$(date -u +%T) dpad: CHANGED" >> attempts.txt
+            if [ -n "${{ inputs.taps }}" ]; then
+              i=0
+              for tp in $(echo "${{ inputs.taps }}" | tr ';' ' '); do
+                i=$((i+1)); x=${tp%,*}; y=${tp#*,}
+                adb shell input swipe $x $y $x $y 80
+                echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt
+                sleep 12
+                adb exec-out screencap -p > tap$i.png
+                echo "$(date -u +%T) shot tap$i $(sha256sum tap$i.png | cut -c1-12)" >> attempts.txt
+              done
+            fi
             for t in 1 2 3 4 5 6; do sleep 8; adb exec-out screencap -p > s5-later-$t.png; echo "$(date -u +%T) shot s5-later-$t $(sha256sum s5-later-$t.png | cut -c1-12)" >> attempts.txt; done
             adb shell pidof $PKG | tee pid-final.txt || echo "process gone" | tee pid-final.txt
             adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee focus-final.txt
@@ -87,6 +102,7 @@ jobs:
           name: apk-screenshots-${{ inputs.label }}
           path: |
             s*.png
+            tap*.png
             attempts.txt
             input-dump.txt
             shot-*.png
