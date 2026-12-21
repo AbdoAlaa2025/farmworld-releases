@@ -75,7 +75,7 @@ done
 adb shell pidof $PKG | tee pid-final.txt || echo "process gone" | tee pid-final.txt
 adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2 | tee focus-final.txt
 adb logcat -d > logcat-full.txt || true
-adb logcat -d | grep -E "\[App\]|STUCK|FATAL|AndroidRuntime" | tail -200 > app-log.txt || true
+adb logcat -d | grep -E "\[App\]|STUCK|STAGED FALLBACK|FATAL|AndroidRuntime" | tail -300 > app-log.txt || true
 cat attempts.txt
 
 # A run only counts if the game actually reached the farm. The log is the app's

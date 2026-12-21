@@ -59,7 +59,7 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ inputs.gpu }}
           script: |
-            ls -la "$GITHUB_WORKSPACE/.github/scripts" && TAPS="${{ inputs.taps }}" bash "$GITHUB_WORKSPACE/.github/scripts/shot.sh"
+            ls -la "$GITHUB_WORKSPACE/.github/scripts" && TAPS="${{ inputs.taps }}" BURST="${{ inputs.burst }}" bash "$GITHUB_WORKSPACE/.github/scripts/shot.sh"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
