@@ -30,6 +30,13 @@ B0=$(sha256sum s0.png | cut -d' ' -f1)
 echo "base=$B0 $(date -u +%T)" | tee attempts.txt
 
 if [ -n "$TAPS" ]; then
+  # The menu is not laid out the moment the first frame appears; a tap that
+  # lands during the fade is swallowed. Wait for the app's own ready line.
+  for w in 1 2 3 4 5 6 7 8 9 10; do
+    adb logcat -d | grep -q "menu rect" && break
+    sleep 2
+  done
+  sleep 3
   i=0
   for tp in $(echo "$TAPS" | tr ';' ' '); do
     i=$((i+1))
