@@ -47,13 +47,20 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: |
             set -x
+            # The emulator's own dialogs («Pixel Launcher isn't responding», the
+            # immersive-mode hint) sit on top of the game in a screenshot: clear
+            # them first so the picture shows the app, not the emulator.
+            adb shell settings put secure immersive_mode_confirmations confirmed || true
+            adb shell input keyevent KEYCODE_BACK || true
             adb install -r app.apk || exit 1
             adb shell pm list packages | grep -i "${{ inputs.pkg }}" || exit 1
             adb shell dumpsys package "${{ inputs.pkg }}" | grep -E "versionCode|versionName" | head -4 | tee version.txt
             adb shell monkey -p "${{ inputs.pkg }}" -c android.intent.category.LAUNCHER 1
+            adb shell input keyevent KEYCODE_BACK || true
             sleep 2;  adb exec-out screencap -p > shot-1-boot.png
             sleep 3;  adb exec-out screencap -p > shot-2-boot.png
             sleep 5;  adb exec-out screencap -p > shot-3-boot.png
+            adb shell input keyevent KEYCODE_BACK || true
             sleep 8;  adb exec-out screencap -p > shot-4-main.png
             sleep 10; adb exec-out screencap -p > shot-5-main.png
             # The father's report: «متابعة الزراعة» opens a loading card that never
