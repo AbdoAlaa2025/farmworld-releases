@@ -67,18 +67,18 @@ jobs:
             adb shell dumpsys input | head -30 > input-dump.txt || true
             adb exec-out screencap -p > s0.png
             B0=$(sha256sum s0.png | cut -d' ' -f1); echo "base=$B0 $(date -u +%T)" | tee attempts.txt
-            adb shell input swipe 540 517 540 517 80; echo "$(date -u +%T) pressed 800,283" >> attempts.txt
-            sleep 3; adb exec-out screencap -p > s1-swipe-landscape.png
-            H1=$(sha256sum s1-swipe-landscape.png | cut -d' ' -f1); [ "$B0" = "$H1" ] && echo "$(date -u +%T) swipe 800,283: no change" >> attempts.txt || echo "$(date -u +%T) swipe 800,283: CHANGED" >> attempts.txt
-            adb shell input swipe 540 946 540 946 80; echo "$(date -u +%T) pressed 540,946" >> attempts.txt
-            sleep 3; adb exec-out screencap -p > s2-swipe-portrait.png
-            H2=$(sha256sum s2-swipe-portrait.png | cut -d' ' -f1); [ "$H1" = "$H2" ] && echo "$(date -u +%T) swipe 540,946: no change" >> attempts.txt || echo "$(date -u +%T) swipe 540,946: CHANGED" >> attempts.txt
-            adb shell input swipe 1200 424 1200 424 80; echo "$(date -u +%T) pressed 1200,424" >> attempts.txt
-            sleep 3; adb exec-out screencap -p > s3-swipe-rotated.png
-            H3=$(sha256sum s3-swipe-rotated.png | cut -d' ' -f1); [ "$H2" = "$H3" ] && echo "$(date -u +%T) swipe 1200,424: no change" >> attempts.txt || echo "$(date -u +%T) swipe 1200,424: CHANGED" >> attempts.txt
-            adb shell input keyevent KEYCODE_DPAD_DOWN; adb shell input keyevent KEYCODE_ENTER; echo "$(date -u +%T) pressed dpad" >> attempts.txt
-            sleep 4; adb exec-out screencap -p > s4-dpad.png
-            H4=$(sha256sum s4-dpad.png | cut -d' ' -f1); [ "$H3" = "$H4" ] && echo "$(date -u +%T) dpad: no change" >> attempts.txt || echo "$(date -u +%T) dpad: CHANGED" >> attempts.txt
+            if [ -z "${{ inputs.taps }}" ]; then adb shell input swipe 540 517 540 517 80; echo "$(date -u +%T) pressed 800,283" >> attempts.txt fi
+            if [ -z "${{ inputs.taps }}" ]; then sleep 3; adb exec-out screencap -p > s1-swipe-landscape.png fi
+            if [ -z "${{ inputs.taps }}" ]; then H1=$(sha256sum s1-swipe-landscape.png | cut -d' ' -f1); [ "$B0" = "$H1" ] && echo "$(date -u +%T) swipe 800,283: no change" >> attempts.txt || echo "$(date -u +%T) swipe 800,283: CHANGED" >> attempts.txt fi
+            if [ -z "${{ inputs.taps }}" ]; then adb shell input swipe 540 946 540 946 80; echo "$(date -u +%T) pressed 540,946" >> attempts.txt fi
+            if [ -z "${{ inputs.taps }}" ]; then sleep 3; adb exec-out screencap -p > s2-swipe-portrait.png fi
+            if [ -z "${{ inputs.taps }}" ]; then H2=$(sha256sum s2-swipe-portrait.png | cut -d' ' -f1); [ "$H1" = "$H2" ] && echo "$(date -u +%T) swipe 540,946: no change" >> attempts.txt || echo "$(date -u +%T) swipe 540,946: CHANGED" >> attempts.txt fi
+            if [ -z "${{ inputs.taps }}" ]; then adb shell input swipe 1200 424 1200 424 80; echo "$(date -u +%T) pressed 1200,424" >> attempts.txt fi
+            if [ -z "${{ inputs.taps }}" ]; then sleep 3; adb exec-out screencap -p > s3-swipe-rotated.png fi
+            if [ -z "${{ inputs.taps }}" ]; then H3=$(sha256sum s3-swipe-rotated.png | cut -d' ' -f1); [ "$H2" = "$H3" ] && echo "$(date -u +%T) swipe 1200,424: no change" >> attempts.txt || echo "$(date -u +%T) swipe 1200,424: CHANGED" >> attempts.txt fi
+            if [ -z "${{ inputs.taps }}" ]; then adb shell input keyevent KEYCODE_DPAD_DOWN; adb shell input keyevent KEYCODE_ENTER; echo "$(date -u +%T) pressed dpad" >> attempts.txt fi
+            if [ -z "${{ inputs.taps }}" ]; then sleep 4; adb exec-out screencap -p > s4-dpad.png fi
+            if [ -z "${{ inputs.taps }}" ]; then H4=$(sha256sum s4-dpad.png | cut -d' ' -f1); [ "$H3" = "$H4" ] && echo "$(date -u +%T) dpad: no change" >> attempts.txt || echo "$(date -u +%T) dpad: CHANGED" >> attempts.txt fi
             if [ -n "${{ inputs.taps }}" ]; then i=0; for tp in $(echo "${{ inputs.taps }}" | tr ';' ' '); do i=$((i+1)); x=${tp%,*}; y=${tp#*,}; adb shell input swipe $x $y $x $y 80; echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt; sleep 12; adb exec-out screencap -p > tap$i.png; echo "$(date -u +%T) shot tap$i $(sha256sum tap$i.png | cut -c1-12)" >> attempts.txt; done; fi
             for t in 1 2 3 4 5 6; do sleep 8; adb exec-out screencap -p > s5-later-$t.png; echo "$(date -u +%T) shot s5-later-$t $(sha256sum s5-later-$t.png | cut -c1-12)" >> attempts.txt; done
             adb shell pidof $PKG | tee pid-final.txt || echo "process gone" | tee pid-final.txt
