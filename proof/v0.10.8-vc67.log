@@ -1,0 +1,22 @@
+# proof for 0.10.8 (vc67) — 2026-12-21T19:04:57Z
+=== summary: 222 tests, 1983 assertions, 0 failures ===
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1983 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            67 (want 67)
+versionName            0.10.8 (want 0.10.8)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 61f5c0641689cfa03a39f8e6e60cb7cb258079e37cad5db48be5fc7dab1ab863
+size                   63688581
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: e695474
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.8-vc67.apk
+BUILD SUCCESSFUL
