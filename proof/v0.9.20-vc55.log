@@ -1,0 +1,29 @@
+farmworld 0.9.20 (versionCode 55) — build and test log
+commit: 9f59004
+apk_sha256: 46f8dd5c0836f828acf65972ec22c38262c5fc3a5d5410e063ba4a322880ba68
+apk_size: 63738391
+tests_cmd: godot --headless --path . --script res://tests/run_tests.gd
+build_cmd: scripts/build_android_release.sh <baseline> 55 0.9.20 <out.apk>
+baked_texture_check: 0 of 262144 pixels differ, 5 files
+----- test + build output -----
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1957 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 250
+versionCode            55 (want 55)
+versionName            0.9.20 (want 0.9.20)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              251 (must be >= 245)
+asset entries          957 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 46f8dd5c0836f828acf65972ec22c38262c5fc3a5d5410e063ba4a322880ba68
+size                   63738391
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 9f59004
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.9.20-vc55.apk
+----- end -----
+
+rc=0
+BUILD SUCCESSFUL
