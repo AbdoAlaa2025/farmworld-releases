@@ -51,30 +51,7 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu angle_indirect
           script: |
-            PKG="com.aladdinadv.farmworld"
-            TAP="800,618"
-            adb install -r old.apk 2>&1 | tee install-old.log || true
-            adb shell pm list packages 2>/dev/null | grep -F "$PKG" | tee installed.txt || true
-            adb logcat -c || true
-            adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" 2>&1 | tee launch.log || true
-            sleep 40
-            adb exec-out screencap -p > step-00-menu.png || true
-            adb shell input tap "$TAP" || true
-            : > focus.txt
-            i=1
-            while [ "$i" -le 8 ]; do
-              sleep 15
-              adb exec-out screencap -p > "step-$i.png" || true
-              adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" >> focus.txt || true
-              i=$((i + 1))
-            done
-            adb logcat -d 2>/dev/null | grep -i "install:" > app-install.log || true
-            if grep -qi "packageinstaller" focus.txt; then
-              echo "RESULT: PASS android's installer took the foreground"
-            else
-              echo "RESULT: FAIL the installer never took the foreground"
-            fi
-            tail -5 focus.txt
+            PKG="${{ inputs.pkg }}" TAP="${{ inputs.update_tap }}" bash "$GITHUB_WORKSPACE/.github/scripts/install_proof.sh"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
