@@ -92,8 +92,12 @@ if [ -n "$TAPS" ]; then
       done
       # The stage name is set by the signal that follows the log line, and a
       # frame has to be drawn before it shows: shoot after that frame, not on it.
-      sleep 0.45
-      adb exec-out screencap -p > "tap$i-late.png"
+      # The capture runs on the device and is pulled afterwards: `exec-out
+      # screencap` costs two seconds, which is longer than the screen being
+      # captured, so every earlier attempt photographed the farm instead.
+      sleep 0.30
+      adb shell screencap -p /sdcard/late.png
+      adb pull /sdcard/late.png "tap$i-late.png" > /dev/null 2>&1
       echo "$(date -u +%T) tap $i late $(sha256sum "tap$i-late.png" | cut -c1-12)" >> attempts.txt
     fi
     sleep 12
