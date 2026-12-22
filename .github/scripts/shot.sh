@@ -104,8 +104,10 @@ if [ -n "$TAPS" ]; then
       # screencap` costs two seconds, which is longer than the screen being
       # captured, so every earlier attempt photographed the farm instead.
       sleep 0.30
-      adb shell screencap -p /sdcard/late.png
-      adb pull /sdcard/late.png "tap$i-late.png" > /dev/null 2>&1
+      # Neither command may take the whole run down: a failed capture is a
+      # missing picture, not a failed test.
+      adb shell screencap -p /sdcard/late.png || true
+      adb pull /sdcard/late.png "tap$i-late.png" > /dev/null 2>&1 || true
       echo "$(date -u +%T) tap $i late $(sha256sum "tap$i-late.png" | cut -c1-12)" >> attempts.txt
     fi
     sleep 12
