@@ -45,7 +45,7 @@ adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUN
 i=1
 while [ "$i" -le 72 ]; do
     sleep 10
-    adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|install:)" > app-update.log || true
+    adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|install:)|SCRIPT ERROR|Invalid call|Invalid get index" > app-update.log || true
     adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1 >> focus.txt || true
     if grep -qi "packageinstaller" focus.txt; then
         adb exec-out screencap -p > installer.png || true
@@ -57,7 +57,7 @@ while [ "$i" -le 72 ]; do
     fi
     i=$((i + 1))
 done
-adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|install:)" | tee -a app-update.log || true
+adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|install:)|SCRIPT ERROR|Invalid call|Invalid get index" | tee -a app-update.log || true
 # The app can die without writing a line of its own; the system log is the only
 # place that says why, so it goes into the artifact whole.
 adb logcat -d > logcat-full.txt 2>/dev/null || true
