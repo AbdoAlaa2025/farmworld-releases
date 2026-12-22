@@ -38,6 +38,8 @@ tapf() {
     y=$(awk -v h="$H" -v f="$fy" 'BEGIN{printf "%d", h*f}')
     echo "tap $1 -> $x,$y (screen ${W}x${H})"
     adb shell input tap "$x" "$y" || true
+    sleep 2
+    echo "  focus after tap: $(focused)"
 }
 
 focused() {
