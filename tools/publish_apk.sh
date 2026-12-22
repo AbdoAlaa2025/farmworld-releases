@@ -25,6 +25,17 @@ command -v gh >/dev/null || { echo "gh مش موجود — محتاجه للرف
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 
+echo "— بوابة وصف الإصدار"
+# شاشة «الجديد في النسخة» بتقرا الوصف. إصدار من غير سطر تغيير = شاشة فاضية عند
+# اللاعب، وده حصل 57 مرة في يوم واحد. البوابة بتقف هنا قبل أي رفع، زي بوابة
+# التستات، وبتتأكد الأول إنها بترفض الحالة الغلط.
+NOTES_FILE="${NOTES_FILE:-docs/CHANGELOG_PENDING_AR.md}"
+python3 "$HERE/notes_gate.py" --self-test || { echo "مرفوض: بوابة الوصف مش شغالة" >&2; exit 1; }
+python3 "$HERE/notes_gate.py" --file "$NOTES_FILE" --tag "$TAG" || {
+  echo "::error::مفيش وصف تغيير للإصدار $TAG — اكتب سطر عربي في $NOTES_FILE الأول (إيه اللي اتغير من وجهة نظر اللاعب)." >&2
+  exit 1
+}
+
 echo "— فحص سكربتات البناء (تستات بتطبع rc وتكمّل)"
 python3 "$HERE/test_rc_scan.py" --root . || { echo "مرفوض: في سكربت بيكمّل بعد فشل تستات" >&2; exit 1; }
 
@@ -102,7 +113,10 @@ python3 "$HERE/signing_guard.py" --apk "$APK" --registry "$tmp/fp.json" \
 
 echo "— الرفع"
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-  gh release create "$TAG" --repo "$REPO" --title "$TAG" --notes "release $TAG"
+  gh release create "$TAG" --repo "$REPO" --title "$TAG" --notes-file "$NOTES_FILE"
+else
+  # الإصدار الموجود بيتكتب له الوصف كمان، فإعادة النشر بتصلّح وصف فاضي مش بتسيبه.
+  gh release edit "$TAG" --repo "$REPO" --notes-file "$NOTES_FILE" >/dev/null
 fi
 gh release upload "$TAG" "$APK" "$tmp/test-proof.json" --repo "$REPO" --clobber
 
