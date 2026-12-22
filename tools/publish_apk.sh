@@ -162,5 +162,25 @@ else
   echo "   البوابة عدّت"
 fi
 
+# An extra file on a published release can push it back to draft, and the feed
+# then advertises a version whose APK answers 404. The release is allowed to hold
+# exactly two assets: the APK and its test proof.
+echo "— التأكد إن مفيش ملفات زيادة على الإصدار"
+ASSETS_JSON="$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets)"
+printf '%s' "$ASSETS_JSON" | python3 -c '
+import json, sys
+want = {sys.argv[1], "test-proof.json"}
+data = json.load(sys.stdin)
+names = [a["name"] for a in data.get("assets", [])]
+extra = [n for n in names if n not in want]
+missing = [n for n in want if n not in names]
+if data.get("isDraft"):
+    print("::error::الإصدار رجع draft بعد الرفع"); sys.exit(1)
+if extra:
+    print("::error::أصول زيادة على الإصدار: " + ", ".join(extra)); sys.exit(1)
+if missing:
+    print("::error::أصول ناقصة: " + ", ".join(missing)); sys.exit(1)
+print("   أصول الإصدار: " + ", ".join(sorted(names)))
+' "$(basename "$APK")" || exit 1
 gh release view "$TAG" --repo "$REPO" --json isDraft,assets --jq '"isDraft=\(.isDraft)", (.assets[] | "  \(.name)  \(.size) bytes")'
 echo "تم الرفع والنشر: $TAG"
