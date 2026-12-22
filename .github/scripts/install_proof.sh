@@ -3,32 +3,44 @@
 # inline block in its own shell, so a variable set on one line is gone by the
 # next and the loop never runs. Everything here is one process.
 #
-# Two things made a working update button look dead before this: Android's
-# "Viewing full screen / Got it" card held the focus and ate the taps, and the
-# app itself needed longer than a fixed sleep to reach the foreground.
-#
-# The third was arithmetic. The game draws in its own frame (1604x720) and the
-# screenshots come back in that space, but `adb shell input tap` takes the
-# display's own pixels. Tapping "915,400" was tapping near the top-left corner of
-# a 1080x2400 phone. Every point here is a fraction of the screen, measured on the
-# frame and multiplied by `wm size` at run time, so it lands on the same control
-# whatever the emulator's resolution is.
+# Three things made a working update button look dead before this: Android's
+# "Viewing full screen / Got it" card held the focus and ate the taps, the app
+# needed longer than a fixed sleep to leave its own splash, and the taps were in
+# the wrong coordinate space. The panel is 1080x2400 while the screen the app
+# draws on came back as 1598x719, so a tap computed from the panel landed off the
+# display. Every point here is a fraction of the screenshot, which is the space
+# taps live in, and every tap prints its numbers and the window that has focus
+# afterwards.
 set -uo pipefail
 PKG="${PKG:-com.aladdinadv.farmworld}"
-# Fractions of the display, measured on the captured frames (1604x720):
-#   the «تحديث» button on the menu      0.500, 0.858
-#   «نزّل التحديث» / «تثبيت» in the card 0.571, 0.554
-#   the immersive card's «Got it»        0.644, 0.493
-TAP_F="${TAP_F:-0.500,0.858}"
+# Fractions, measured on the captured frames:
+#   menu «تحديث»                      0.500, 0.861
+#   splash «نزل التحديث» / «تثبيت»     0.571, 0.554
+#   menu «حدّث الآن» / «تثبيت»         0.600, 0.470
+#   immersive card's «Got it»          0.644, 0.493
+TAP_F="${TAP_F:-0.500,0.861}"
 DOWNLOAD_F="${DOWNLOAD_F:-0.571,0.554}"
 MENU_CARD_F="${MENU_CARD_F:-0.600,0.470}"
 GOT_IT_F="${GOT_IT_F:-0.644,0.493}"
 
-SIZE=$(adb shell wm size 2>/dev/null | tr -d '\r' | awk -F': *' 'NF>1{print $2; exit}')
-[[ "$SIZE" =~ ^[0-9]+x[0-9]+$ ]] || SIZE=1080x2400
+adb exec-out screencap -p > tap-space.png || true
+SIZE=$(python3 - tap-space.png <<'PYSIZE' 2>/dev/null || true
+import struct, sys
+d = open(sys.argv[1], "rb").read(33)
+w, h = struct.unpack(">II", d[16:24])
+print("%dx%d" % (w, h))
+PYSIZE
+)
+[[ "$SIZE" =~ ^[0-9]+x[0-9]+$ ]] || SIZE=1600x720
 W=${SIZE%x*}
 H=${SIZE#*x}
-echo "display: wm size=$SIZE density=$(adb shell wm density 2>/dev/null | tr -d '\r' | awk -F': *' 'NF>1{print $2; exit}')"
+echo "tap space: $SIZE (from a screenshot)"
+echo "wm size: $(adb shell wm size 2>/dev/null | tr -d '\r' | tr '\n' ' ')"
+echo "wm density: $(adb shell wm density 2>/dev/null | tr -d '\r' | tr '\n' ' ')"
+
+focused() {
+    adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1
+}
 
 tapf() {
     # tapf FX,FY -> adb shell input tap X Y
@@ -43,15 +55,11 @@ tapf() {
     echo "  focus after tap: $(focused)"
 }
 
-focused() {
-    adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1
-}
-
 adb install -r old.apk 2>&1 | tee install-old.log || true
 adb shell pm list packages 2>/dev/null | grep -F "$PKG" | tee installed.txt || true
 adb shell settings put secure immersive_mode_confirmations confirmed || true
 # The proof is about the app's own path, not about Android's "allow this source"
-# screen: grant that permission up front, so the installer dialog is what comes
+# screen: grant that permission up front so the installer dialog is what comes
 # up. On a phone that screen is real and the app already handles it.
 adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow || true
 adb logcat -c || true
@@ -78,17 +86,13 @@ if focused | grep -qi "ImmersiveModeConfirmation"; then
     sleep 3
 fi
 adb exec-out screencap -p > step-00-menu.png || true
+
 # The app's own boot is slower than any fixed sleep: the splash spends its last
-# step on the update check and only then shows the menu. The first run tapped the
-# menu's button while the splash was still checking, so nothing happened and the
-# taps looked dead again. So the loop taps both places the card can be, over and
-# over, and lets the focused window decide when it worked:
-#   menu «تحديث»      0.500, 0.861   (opens the card once the menu is up)
-#   splash «نزل التحديث» / «تثبيت»   0.571, 0.554
-#   menu «حدّث الآن» / «تثبيت»       0.600, 0.470
-# A tap that lands on the dim is swallowed by the card, so a wasted tap costs
+# step on the update check and only then shows the menu. So the loop taps every
+# place the card can be, over and over, and lets the focused window decide when it
+# worked. A tap that lands on the card's dim is swallowed, so a wasted tap costs
 # nothing and no ordering has to be guessed.
-sleep 20
+sleep 15
 : > focus.txt
 i=1
 while [ "$i" -le 24 ]; do
