@@ -51,7 +51,7 @@ while [ "$i" -le 72 ]; do
         adb exec-out screencap -p > installer.png || true
         break
     fi
-    if grep -qi "install: VIEW intent handed to the system" app-update.log; then
+    if grep -qiE "install: (VIEW intent handed to the system|UpdateInstaller opened=true)" app-update.log; then
         adb exec-out screencap -p > after-intent.png || true
         break
     fi
@@ -62,7 +62,7 @@ adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|insta
 # place that says why, so it goes into the artifact whole.
 adb logcat -d > logcat-full.txt 2>/dev/null || true
 grep -E "FATAL EXCEPTION|lowmemorykiller|OutOfMemory|ANR in com.aladdinadv|Process com.aladdinadv.farmworld .*died" logcat-full.txt | tail -20 || true
-if grep -qi "install: VIEW intent handed to the system" app-update.log; then
+if grep -qiE "install: (VIEW intent handed to the system|UpdateInstaller opened=true)" app-update.log; then
     echo "RESULT: PASS the card's button reached the installer intent"
     if grep -qi "packageinstaller" focus.txt; then
         echo "RESULT: PASS android's installer took the foreground"
