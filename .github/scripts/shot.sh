@@ -59,7 +59,10 @@ if [ -n "$TAPS" ]; then
     echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt
     # The frame right after the tap is the only one that can catch a screen that
     # lives for a couple of seconds, such as the loading card during the farm
-    # build. screencap itself costs about 1.5 s, which is exactly the window.
+    # build. The tap needs a moment to reach the app and the scene change needs
+    # one more, so the capture waits before it fires: taken instantly it still
+    # shows the screen the tap was aimed at.
+    sleep 0.8
     adb exec-out screencap -p > "tap$i-soon.png"
     echo "$(date -u +%T) tap $i soon $(sha256sum "tap$i-soon.png" | cut -c1-12)" >> attempts.txt
     if [ -n "$BURST" ] && [ "$i" = "1" ]; then
