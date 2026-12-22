@@ -35,7 +35,8 @@ adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUN
 # Does the device itself reach the download host? A code bug and a dead link look
 # the same from inside the app, so the device is asked directly first.
 {
-  echo "--- ping"; adb shell 'ping -c 3 -W 2 github.com' 2>&1 | tail -3
+  echo "--- ping"; adb shell 'ping -c 2 -W 2 github.com' 2>&1 | tail -3
+  adb shell 'ping -c 2 -W 2 objects.githubusercontent.com' 2>&1 | tail -3
   echo "--- tools"; adb shell 'command -v wget; command -v curl' 2>&1
   echo "--- fetch headers"; adb shell "wget -S -O /dev/null --timeout=25 '$URL' || curl -sSI --max-time 25 '$URL'" 2>&1 | head -25
 } | tee network-check.txt
