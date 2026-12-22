@@ -1,0 +1,64 @@
+name: timing-only
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: 'APK to time'
+        required: true
+      pkg:
+        description: 'Package name'
+        required: false
+        default: 'com.aladdinadv.farmworld'
+      runs:
+        description: 'Cold starts to time in this session'
+        required: false
+        default: '5'
+      taps:
+        description: 'Taps to reach the farm, "x,y;x,y" physical pixels'
+        required: false
+        default: '1202,270;1352,496'
+permissions:
+  contents: read
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: fetch apk
+        run: |
+          curl -sSL --retry 3 -o new.apk "${{ inputs.apk_url }}"
+          ls -l new.apk
+          sha256sum new.apk | tee apk-sha.txt
+          cp new.apk old.apk
+      - name: emulator timing
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu angle_indirect
+          script: |
+            PKG="${{ inputs.pkg }}" RUNS="${{ inputs.runs }}" TAPS="${{ inputs.taps }}" bash "$GITHUB_WORKSPACE/.github/scripts/update_timing.sh"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timing-only-${{ github.run_id }}
+          path: |
+            update-report.txt
+            timing.txt
+            farm-*.png
+            apk-sha.txt

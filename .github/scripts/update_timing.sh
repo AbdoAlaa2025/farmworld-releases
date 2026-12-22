@@ -84,11 +84,18 @@ while [ "$i" -le "$RUNS" ]; do
 	ready=$(echo "$line" | sed -E 's/.*done ([0-9]+) ms.*/\1/')
 	props=$(adb logcat -d | grep -a "world.props" | tail -1 | sed -E 's/.*props ([0-9]+) ms.*/\1/')
 	build=$(adb logcat -d | grep -a "farm_shell world build" | tail -1 | sed -E 's/.*build ([0-9]+) ms.*/\1/')
-	echo "run $i ready=${ready:-none} build=${build:-none} props=${props:-none}" | tee -a "$TIMING"
+	echo "run $i ready=${ready:-HARNESS_FAILED} build=${build:-none} props=${props:-none}" | tee -a "$TIMING"
 	adb exec-out screencap -p > "farm-$i.png"
 	sleep 2
 	i=$((i + 1))
 done
+
+# A run that never reached the farm is a broken harness, not a slow one: it must
+# never contribute a number.
+failed=$(grep -c "ready=HARNESS_FAILED" "$TIMING")
+if [ "$failed" -gt 0 ]; then
+	echo "HARNESS_FAILED: $failed of $RUNS runs never reached the farm, no p50 is reported" | tee -a "$REPORT"
+fi
 
 nums=$(grep -oE "ready=[0-9]+" "$TIMING" | cut -d= -f2 | sort -n)
 count=$(echo "$nums" | grep -c . )
@@ -98,6 +105,6 @@ if [ "$count" -gt 0 ]; then
 	pmax=$(echo "$nums" | tail -1)
 	echo "ready p50=${p50} min=${pmin} max=${pmax} over ${count} cold starts" | tee -a "$REPORT"
 else
-	echo "ready p50=none: no run reached the farm, the taps did not land" | tee -a "$REPORT"
+	echo "ready p50=HARNESS_FAILED: no run reached the farm, the taps did not land" | tee -a "$REPORT"
 fi
 echo "RESULT: DONE" | tee -a "$REPORT"
