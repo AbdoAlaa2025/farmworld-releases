@@ -12,11 +12,14 @@ SIZE="${SIZE:?need that apk's size in bytes}"
 adb install -r app.apk 2>&1 | tee install-app.log || true
 adb shell settings put secure immersive_mode_confirmations confirmed || true
 adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow || true
+# The flag goes in as a file, not as an intent extra: measured on the emulator, a
+# launch with --es reached the app with empty arguments, so the app reads its own
+# external files folder instead, which adb can write without any permission.
+printf '%s\n%s\n%s\n' "$URL" "$SHA" "$SIZE" > selftest.txt
+adb shell mkdir -p "/sdcard/Android/data/$PKG/files" || true
+adb push selftest.txt "/sdcard/Android/data/$PKG/files/farmworld-selftest.txt" 2>&1 | tee -a launch.log || true
 adb logcat -c || true
-adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" \
-    --es farmworld_selftest_url "$URL" \
-    --es farmworld_selftest_sha "$SHA" \
-    --es farmworld_selftest_size "$SIZE" 2>&1 | tee launch.log || true
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" 2>&1 | tee -a launch.log || true
 
 : > focus.txt
 i=1
