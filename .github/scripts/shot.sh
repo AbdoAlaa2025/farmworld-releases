@@ -57,6 +57,11 @@ if [ -n "$TAPS" ]; then
     x=${tp%,*}; y=${tp#*,}
     adb shell input swipe "$x" "$y" "$x" "$y" 80
     echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt
+    # The frame right after the tap is the only one that can catch a screen that
+    # lives for a couple of seconds, such as the loading card during the farm
+    # build. screencap itself costs about 1.5 s, which is exactly the window.
+    adb exec-out screencap -p > "tap$i-soon.png"
+    echo "$(date -u +%T) tap $i soon $(sha256sum "tap$i-soon.png" | cut -c1-12)" >> attempts.txt
     if [ -n "$BURST" ] && [ "$i" = "1" ]; then
       # A screen recording gives real one-per-second frames; screencap on this
       # emulator costs ~1.5 s a shot, so the still burst is the slower fallback.

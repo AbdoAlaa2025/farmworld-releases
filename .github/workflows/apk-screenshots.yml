@@ -67,6 +67,7 @@ jobs:
           path: |
             s*.png
             tap*.png
+            tap*-soon.png
             burst*.png
             vframe-*.png
             ui*.xml
