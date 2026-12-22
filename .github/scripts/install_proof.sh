@@ -21,6 +21,7 @@ PKG="${PKG:-com.aladdinadv.farmworld}"
 #   the immersive card's «Got it»        0.644, 0.493
 TAP_F="${TAP_F:-0.500,0.858}"
 DOWNLOAD_F="${DOWNLOAD_F:-0.571,0.554}"
+MENU_CARD_F="${MENU_CARD_F:-0.600,0.470}"
 GOT_IT_F="${GOT_IT_F:-0.644,0.493}"
 
 SIZE=$(adb shell wm size 2>/dev/null | tr -d '\r' | awk -F': *' 'NF>1{print $2; exit}')
@@ -49,6 +50,10 @@ focused() {
 adb install -r old.apk 2>&1 | tee install-old.log || true
 adb shell pm list packages 2>/dev/null | grep -F "$PKG" | tee installed.txt || true
 adb shell settings put secure immersive_mode_confirmations confirmed || true
+# The proof is about the app's own path, not about Android's "allow this source"
+# screen: grant that permission up front, so the installer dialog is what comes
+# up. On a phone that screen is real and the app already handles it.
+adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow || true
 adb logcat -c || true
 adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" 2>&1 | tee launch.log || true
 
@@ -73,25 +78,30 @@ if focused | grep -qi "ImmersiveModeConfirmation"; then
     sleep 3
 fi
 adb exec-out screencap -p > step-00-menu.png || true
-# The menu's update button only exists when the menu is the screen; when the
-# splash already put the card up this tap lands on the dim and does nothing.
-tapf "$TAP_F"
-sleep 8
-adb exec-out screencap -p > step-dialog.png || true
-tapf "$DOWNLOAD_F"
+# The app's own boot is slower than any fixed sleep: the splash spends its last
+# step on the update check and only then shows the menu. The first run tapped the
+# menu's button while the splash was still checking, so nothing happened and the
+# taps looked dead again. So the loop taps both places the card can be, over and
+# over, and lets the focused window decide when it worked:
+#   menu «تحديث»      0.500, 0.861   (opens the card once the menu is up)
+#   splash «نزل التحديث» / «تثبيت»   0.571, 0.554
+#   menu «حدّث الآن» / «تثبيت»       0.600, 0.470
+# A tap that lands on the dim is swallowed by the card, so a wasted tap costs
+# nothing and no ordering has to be guessed.
+sleep 20
 : > focus.txt
 i=1
-while [ "$i" -le 18 ]; do
-    sleep 12
+while [ "$i" -le 24 ]; do
     adb exec-out screencap -p > "step-$i.png" || true
     focused >> focus.txt || true
-    if [ $((i % 3)) -eq 0 ]; then
-        tapf "$DOWNLOAD_F"
-    fi
     if focused | grep -qi "packageinstaller"; then
         adb exec-out screencap -p > installer.png || true
         break
     fi
+    tapf "$TAP_F"
+    tapf "$DOWNLOAD_F"
+    tapf "$MENU_CARD_F"
+    sleep 8
     i=$((i + 1))
 done
 adb logcat -d 2>/dev/null | grep -i "install:" > app-install.log || true
