@@ -1,0 +1,20 @@
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 226 tests, 2022 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            84 (want 84)
+versionName            0.10.25 (want 0.10.25)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 43302e9e3f622c3f18395ae5e7568dfe7688498f60a4c502a77b5f70b32436f9
+size                   63696773
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 0556942
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.25-vc84.apk
+BUILD SUCCESSFUL
