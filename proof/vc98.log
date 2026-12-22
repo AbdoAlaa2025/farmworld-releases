@@ -1,0 +1,29 @@
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 234 tests, 2092 assertions, 0 failures ===
+BOUNDS PASSED: [bounds] checked 87 visible controls on 4 screens at 1 canvas sizes, 0 outside
+PROPS PASSED: PROPS 56 sprites, 0 outside the canvas
+APK CONTENT: project.binary, export-f4e2c9f812ce7a74237ab875d8ca03c9-bootstrap.scn, 246 textures
+MANIFEST PATCH: initialization provider moved to its own authority (1)
+MANIFEST PATCH: themed icon entry repaired
+MANIFEST PATCH: rebuilt 63620075 bytes
+MANIFEST: 2 providers, all authorities distinct (com.aladdinadv.farmworld.androidx-startup, com.aladdinadv.farmworld.fileprovider)
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.egd=file:/dev/urandom
+Runtime image imports preserved: 245; current build: 245
+versionCode            98 (want 98)
+versionName            0.10.39 (want 0.10.39)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          954 (must be >= 878)
+extractNativeLibs      true (stored libs 0, compressed libs 4)
+certificate            81234680014119f7…
+sha256                 83f40a1d9b755f02db64216fe4bf118a35d8ca03173a6c4d7c269f3f4b713be0
+size                   63741851
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: e83017b
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /tmp/builds/farmworld-0.10.39-vc98.apk
+
+BUILD SUCCESSFUL - scripts/build_android_release.sh reached its last line (APK printed) with every gate PASS; exit rc=0
+sha256 83f40a1d9b755f02db64216fe4bf118a35d8ca03173a6c4d7c269f3f4b713be0

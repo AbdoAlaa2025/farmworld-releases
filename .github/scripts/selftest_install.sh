@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Proves the update card's own button reaches Android's installer, with no finger
+# involved: the app is launched with a self-test flag that shows the card for a
+# given APK and presses the same signal a finger would, and every step it takes is
+# read back from the device log. PASS needs a log line, not a guess about pixels.
+set -uo pipefail
+PKG="${PKG:-com.aladdinadv.farmworld}"
+URL="${URL:?need the apk url the card should try}"
+SHA="${SHA:?need that apk's sha256}"
+SIZE="${SIZE:?need that apk's size in bytes}"
+
+adb install -r app.apk 2>&1 | tee install-app.log || true
+adb shell settings put secure immersive_mode_confirmations confirmed || true
+adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow || true
+adb logcat -c || true
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" \
+    --es farmworld_selftest_url "$URL" \
+    --es farmworld_selftest_sha "$SHA" \
+    --es farmworld_selftest_size "$SIZE" 2>&1 | tee launch.log || true
+
+: > focus.txt
+i=1
+while [ "$i" -le 30 ]; do
+    sleep 10
+    adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|update:|install:)" > app-update.log || true
+    adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1 >> focus.txt || true
+    if grep -qi "packageinstaller" focus.txt; then
+        adb exec-out screencap -p > installer.png || true
+        break
+    fi
+    if grep -qi "install: VIEW intent handed to the system" app-update.log; then
+        adb exec-out screencap -p > after-intent.png || true
+        break
+    fi
+    i=$((i + 1))
+done
+adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|update:|install:)" | tee -a app-update.log || true
+if grep -qi "install: VIEW intent handed to the system" app-update.log; then
+    echo "RESULT: PASS the card's button reached the installer intent"
+    if grep -qi "packageinstaller" focus.txt; then
+        echo "RESULT: PASS android's installer took the foreground"
+    else
+        echo "RESULT: NOTE the intent was handed over, the installer window was not seen in focus"
+    fi
+    exit 0
+fi
+if grep -qi "install: " app-update.log; then
+    echo "RESULT: FAIL the install path stopped: $(grep -i 'install: ' app-update.log | tail -1)"
+    exit 1
+fi
+echo "RESULT: FAIL the card never reached the install path"
+tail -20 app-update.log || true
+exit 1
