@@ -90,6 +90,9 @@ if [ -n "$TAPS" ]; then
         adb logcat -d | grep -q "\[App\] world\." && break
         sleep 0.2
       done
+      # The stage name is set by the signal that follows the log line, and a
+      # frame has to be drawn before it shows: shoot after that frame, not on it.
+      sleep 0.45
       adb exec-out screencap -p > "tap$i-late.png"
       echo "$(date -u +%T) tap $i late $(sha256sum "tap$i-late.png" | cut -c1-12)" >> attempts.txt
     fi
