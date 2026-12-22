@@ -1,0 +1,20 @@
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 230 tests, 2056 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            93 (want 93)
+versionName            0.10.34 (want 0.10.34)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          954 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 88af484a201f2d5da43e83e6bcb09027ca41c147b047d0abf70ecadc53cb8059
+size                   63705124
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 719e007
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.34-vc93.apk
+BUILD SUCCESSFUL
