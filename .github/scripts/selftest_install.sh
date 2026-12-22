@@ -32,6 +32,14 @@ adb shell ls -l "/data/user/0/$PKG/files/farmworld-selftest.txt" "/sdcard/Androi
 adb logcat -c || true
 adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" 2>&1 | tee -a launch.log || true
 
+# Does the device itself reach the download host? A code bug and a dead link look
+# the same from inside the app, so the device is asked directly first.
+{
+  echo "--- ping"; adb shell 'ping -c 3 -W 2 github.com' 2>&1 | tail -3
+  echo "--- tools"; adb shell 'command -v wget; command -v curl' 2>&1
+  echo "--- fetch headers"; adb shell "wget -S -O /dev/null --timeout=25 '$URL' || curl -sSI --max-time 25 '$URL'" 2>&1 | head -25
+} | tee network-check.txt
+
 : > focus.txt
 i=1
 while [ "$i" -le 72 ]; do
