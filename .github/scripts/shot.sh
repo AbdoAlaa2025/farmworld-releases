@@ -41,6 +41,11 @@ adb shell uiautomator dump /sdcard/ui0.xml >/dev/null 2>&1 || true
 adb pull /sdcard/ui0.xml ui0.xml >/dev/null 2>&1 || true
 adb exec-out screencap -p > s0.png
 B0=$(sha256sum s0.png | cut -d' ' -f1)
+# A diagnostic hold: the build stops for six seconds right after the props
+# stage, so the one screenshot that can catch a stage name has a target. The
+# app reads the property and does nothing when it is absent.
+adb shell setprop debug.farmworld.stagehold 6000 >/dev/null 2>&1 || true
+
 echo "base=$B0 $(date -u +%T)" | tee attempts.txt
 
 if [ -n "$TAPS" ]; then
