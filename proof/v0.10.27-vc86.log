@@ -1,0 +1,20 @@
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 226 tests, 2029 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            86 (want 86)
+versionName            0.10.27 (want 0.10.27)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 e9dbe2ad3e1f307ef393c951922af2710c4c0b67be246dfac1320243c0ab8e23
+size                   63696773
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 5cea90e
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.27-vc86.apk
+BUILD SUCCESSFUL
