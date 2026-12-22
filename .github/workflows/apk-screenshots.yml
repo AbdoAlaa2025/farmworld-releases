@@ -68,6 +68,7 @@ jobs:
             s*.png
             tap*.png
             tap*-soon.png
+            tap*-late.png
             burst*.png
             burst.mp4
             vframe-*.png

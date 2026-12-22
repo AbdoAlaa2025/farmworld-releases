@@ -83,6 +83,16 @@ if [ -n "$TAPS" ]; then
         echo "$(date -u +%T) vframes $(ls vframe-*.png 2>/dev/null | wc -l)" >> attempts.txt
       fi
     fi
+    if [ "$i" = "1" ]; then
+      # The build stage name lives under a second and a half: watch the log for
+      # the first world stage line and shoot the moment it lands.
+      for w in $(seq 1 40); do
+        adb logcat -d | grep -q "\[App\] world\." && break
+        sleep 0.2
+      done
+      adb exec-out screencap -p > "tap$i-late.png"
+      echo "$(date -u +%T) tap $i late $(sha256sum "tap$i-late.png" | cut -c1-12)" >> attempts.txt
+    fi
     sleep 12
     adb shell uiautomator dump "/sdcard/ui$i.xml" >/dev/null 2>&1 || true
     adb pull "/sdcard/ui$i.xml" "ui$i.xml" >/dev/null 2>&1 || true
