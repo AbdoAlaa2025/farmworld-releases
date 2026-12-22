@@ -14,10 +14,6 @@ on:
         description: 'Package name'
         required: false
         default: 'com.aladdinadv.farmworld'
-      update_tap:
-        description: 'Where the update button is, "x,y" in device pixels'
-        required: false
-        default: '800,618'
 permissions:
   contents: read
 jobs:
@@ -51,7 +47,7 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu angle_indirect
           script: |
-            PKG="${{ inputs.pkg }}" TAP="${{ inputs.update_tap }}" bash "$GITHUB_WORKSPACE/.github/scripts/install_proof.sh"
+            PKG="${{ inputs.pkg }}" bash "$GITHUB_WORKSPACE/.github/scripts/install_proof.sh"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

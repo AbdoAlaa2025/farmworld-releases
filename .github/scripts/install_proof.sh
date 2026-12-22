@@ -5,16 +5,40 @@
 #
 # Two things made a working update button look dead before this: Android's
 # "Viewing full screen / Got it" card held the focus and ate the taps, and the
-# app itself needed longer than a fixed sleep to reach the foreground. So the
-# script waits for the app to be the focused window, clears the card, and only
-# reports PASS when the package installer is the focused window.
+# app itself needed longer than a fixed sleep to reach the foreground.
+#
+# The third was arithmetic. The game draws in its own frame (1604x720) and the
+# screenshots come back in that space, but `adb shell input tap` takes the
+# display's own pixels. Tapping "915,400" was tapping near the top-left corner of
+# a 1080x2400 phone. Every point here is a fraction of the screen, measured on the
+# frame and multiplied by `wm size` at run time, so it lands on the same control
+# whatever the emulator's resolution is.
 set -uo pipefail
 PKG="${PKG:-com.aladdinadv.farmworld}"
-TAP="${TAP:-800,618}"
-GOT_IT="${GOT_IT:-1030,355}"
-# The update dialog puts "نزّل التحديث" (download) here, and the install button
-# takes the same place once the download finishes.
-DOWNLOAD_TAP="${DOWNLOAD_TAP:-915,400}"
+# Fractions of the display, measured on the captured frames (1604x720):
+#   the «تحديث» button on the menu      0.500, 0.858
+#   «نزّل التحديث» / «تثبيت» in the card 0.571, 0.554
+#   the immersive card's «Got it»        0.644, 0.493
+TAP_F="${TAP_F:-0.500,0.858}"
+DOWNLOAD_F="${DOWNLOAD_F:-0.571,0.554}"
+GOT_IT_F="${GOT_IT_F:-0.644,0.493}"
+
+SIZE=$(adb shell wm size 2>/dev/null | tr -d '\r' | awk -F': *' 'NF>1{print $2; exit}')
+[[ "$SIZE" =~ ^[0-9]+x[0-9]+$ ]] || SIZE=1080x2400
+W=${SIZE%x*}
+H=${SIZE#*x}
+echo "display: wm size=$SIZE density=$(adb shell wm density 2>/dev/null | tr -d '\r' | awk -F': *' 'NF>1{print $2; exit}')"
+
+tapf() {
+    # tapf FX,FY -> adb shell input tap X Y
+    local fx fy x y
+    fx=${1%%,*}
+    fy=${1##*,}
+    x=$(awk -v w="$W" -v f="$fx" 'BEGIN{printf "%d", w*f}')
+    y=$(awk -v h="$H" -v f="$fy" 'BEGIN{printf "%d", h*f}')
+    echo "tap $1 -> $x,$y (screen ${W}x${H})"
+    adb shell input tap "$x" "$y" || true
+}
 
 focused() {
     adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1
@@ -43,14 +67,16 @@ if ! focused | grep -q "$PKG"; then
 fi
 
 if focused | grep -qi "ImmersiveModeConfirmation"; then
-    adb shell input tap "$GOT_IT" || true
+    tapf "$GOT_IT_F"
     sleep 3
 fi
 adb exec-out screencap -p > step-00-menu.png || true
-adb shell input tap "$TAP" || true
+# The menu's update button only exists when the menu is the screen; when the
+# splash already put the card up this tap lands on the dim and does nothing.
+tapf "$TAP_F"
 sleep 8
 adb exec-out screencap -p > step-dialog.png || true
-adb shell input tap "$DOWNLOAD_TAP" || true
+tapf "$DOWNLOAD_F"
 : > focus.txt
 i=1
 while [ "$i" -le 18 ]; do
@@ -58,7 +84,7 @@ while [ "$i" -le 18 ]; do
     adb exec-out screencap -p > "step-$i.png" || true
     focused >> focus.txt || true
     if [ $((i % 3)) -eq 0 ]; then
-        adb shell input tap "$DOWNLOAD_TAP" || true
+        tapf "$DOWNLOAD_F"
     fi
     if focused | grep -qi "packageinstaller"; then
         adb exec-out screencap -p > installer.png || true
