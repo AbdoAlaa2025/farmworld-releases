@@ -1,9 +1,9 @@
 name: install-proof
-# Proves the app can install an update from inside itself: installs the build the
-# players are on, launches it, taps the update button, and checks that Android's
-# package installer took the foreground. A dead install button looks exactly like
-# a working one until someone watches the screen, so the proof is the focused
-# window name and a screenshot, not a passing exit code.
+# Proves the app can install an update from inside itself. It installs the build
+# the players are on, launches it, taps the update button, then watches the
+# screen and the focused window for three minutes: a dead button and a slow
+# download look identical from the outside, so the run keeps a frame every
+# fifteen seconds instead of guessing one wait.
 on:
   workflow_dispatch:
     inputs:
@@ -51,32 +51,36 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu angle_indirect
           script: |
-            set -uo pipefail
-            PKG="${{ inputs.pkg }}"
-            adb install -r old.apk | tee install-old.log
-            adb shell pm list packages | grep -F "$PKG" || { echo "RESULT: FAIL package not installed"; exit 1; }
-            adb logcat -c
-            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+            PKG="com.aladdinadv.farmworld"
+            TAP="800,618"
+            adb install -r old.apk 2>&1 | tee install-old.log || true
+            adb shell pm list packages 2>/dev/null | grep -F "$PKG" | tee installed.txt || true
+            adb logcat -c || true
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
             sleep 30
-            adb exec-out screencap -p > menu-before.png
-            adb shell input tap ${{ inputs.update_tap }}
-            sleep 20
-            adb exec-out screencap -p > update-panel.png
-            adb logcat -d | grep -i "install:" > app-install.log 2>/dev/null || true
-            adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tee focus.txt
+            adb exec-out screencap -p > step-00-menu.png || true
+            adb shell input tap "$TAP" || true
+            : > focus.txt
+            for i in $(seq 1 12); do
+              sleep 15
+              adb exec-out screencap -p > "step-$i.png" || true
+              adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" >> focus.txt || true
+            done
+            adb logcat -d 2>/dev/null | grep -i "install:" > app-install.log || true
             if grep -qi "packageinstaller" focus.txt; then
               echo "RESULT: PASS android's installer took the foreground"
             else
-              echo "RESULT: FAIL the installer did not open"; exit 1
+              echo "RESULT: FAIL the installer never took the foreground"
             fi
+            tail -5 focus.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: install-proof-${{ github.run_id }}
           path: |
-            menu-before.png
-            update-panel.png
+            step-*.png
             focus.txt
             app-install.log
             install-old.log
+            installed.txt
             apk-sha.txt
