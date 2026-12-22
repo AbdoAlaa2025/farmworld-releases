@@ -23,20 +23,29 @@ DOWNLOAD_F="${DOWNLOAD_F:-0.571,0.554}"
 MENU_CARD_F="${MENU_CARD_F:-0.600,0.470}"
 GOT_IT_F="${GOT_IT_F:-0.644,0.493}"
 
-adb exec-out screencap -p > tap-space.png || true
-SIZE=$(python3 - tap-space.png <<'PYSIZE' 2>/dev/null || true
+# The tap space is the display's *current* space, and the app changes it: the
+# emulator reports 1080x2400 while the app is drawing on 1598x719. So the space is
+# re-read from a screenshot every time, not once at the start when the device is
+# still portrait and the app has not started.
+refresh_space() {
+    adb exec-out screencap -p > tap-space.png || true
+    SIZE=$(python3 - tap-space.png <<'PYSIZE' 2>/dev/null || true
 import struct, sys
 d = open(sys.argv[1], "rb").read(33)
 w, h = struct.unpack(">II", d[16:24])
 print("%dx%d" % (w, h))
 PYSIZE
 )
-[[ "$SIZE" =~ ^[0-9]+x[0-9]+$ ]] || SIZE=1600x720
-W=${SIZE%x*}
-H=${SIZE#*x}
-echo "tap space: $SIZE (from a screenshot)"
+    [[ "$SIZE" =~ ^[0-9]+x[0-9]+$ ]] || SIZE=1080x2400
+    W=${SIZE%x*}
+    H=${SIZE#*x}
+}
+
+refresh_space
+echo "tap space now: $SIZE"
 echo "wm size: $(adb shell wm size 2>/dev/null | tr -d '\r' | tr '\n' ' ')"
 echo "wm density: $(adb shell wm density 2>/dev/null | tr -d '\r' | tr '\n' ' ')"
+echo "display: $(adb shell dumpsys window displays 2>/dev/null | grep -m1 -o 'cur=[0-9]*x[0-9]*' || true)"
 
 focused() {
     adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1
@@ -93,6 +102,8 @@ adb exec-out screencap -p > step-00-menu.png || true
 # worked. A tap that lands on the card's dim is swallowed, so a wasted tap costs
 # nothing and no ordering has to be guessed.
 sleep 15
+refresh_space
+echo "tap space with the app up: $SIZE"
 : > focus.txt
 i=1
 while [ "$i" -le 24 ]; do
@@ -102,8 +113,11 @@ while [ "$i" -le 24 ]; do
         adb exec-out screencap -p > installer.png || true
         break
     fi
+    refresh_space
     tapf "$TAP_F"
+    refresh_space
     tapf "$DOWNLOAD_F"
+    refresh_space
     tapf "$MENU_CARD_F"
     sleep 8
     i=$((i + 1))
