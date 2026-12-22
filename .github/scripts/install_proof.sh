@@ -12,6 +12,9 @@ set -uo pipefail
 PKG="${PKG:-com.aladdinadv.farmworld}"
 TAP="${TAP:-800,618}"
 GOT_IT="${GOT_IT:-1030,355}"
+# The update dialog puts "نزّل التحديث" (download) here, and the install button
+# takes the same place once the download finishes.
+DOWNLOAD_TAP="${DOWNLOAD_TAP:-915,400}"
 
 focused() {
     adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1
@@ -45,12 +48,18 @@ if focused | grep -qi "ImmersiveModeConfirmation"; then
 fi
 adb exec-out screencap -p > step-00-menu.png || true
 adb shell input tap "$TAP" || true
+sleep 8
+adb exec-out screencap -p > step-dialog.png || true
+adb shell input tap "$DOWNLOAD_TAP" || true
 : > focus.txt
 i=1
-while [ "$i" -le 12 ]; do
-    sleep 15
+while [ "$i" -le 18 ]; do
+    sleep 12
     adb exec-out screencap -p > "step-$i.png" || true
     focused >> focus.txt || true
+    if [ $((i % 3)) -eq 0 ]; then
+        adb shell input tap "$DOWNLOAD_TAP" || true
+    fi
     if focused | grep -qi "packageinstaller"; then
         adb exec-out screencap -p > installer.png || true
         break
