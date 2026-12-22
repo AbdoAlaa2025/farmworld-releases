@@ -1,0 +1,20 @@
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 226 tests, 2029 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            90 (want 90)
+versionName            0.10.31 (want 0.10.31)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          954 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 24f087beec6aea7514a2dd1741e125521f28e5eb11e8534bd5af82132cd54e46
+size                   63701028
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: dce21d1
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.31-vc90.apk
+BUILD SUCCESSFUL
