@@ -69,16 +69,20 @@ def facts(path):
     return f
 
 
-def list_apk_releases(repo, token, exclude_tag=None):
+def list_apk_releases(repo, token, exclude_tag=None, before_created_at=None, include_drafts=False):
     out = []
     for page in (1, 2, 3):
         rels = _gh('/repos/%s/releases?per_page=100&page=%d' % (repo, page), token)
         if not rels:
             break
         for r in rels:
-            if r.get('draft') or r.get('prerelease'):
+            if (r.get('draft') and not include_drafts) or r.get('prerelease'):
                 continue
             if exclude_tag and r.get('tag_name') == exclude_tag:
+                continue
+            # إعادة فحص إصدار قديم لازم تقارنه باللي قبله هو، مش بأحدث نسخة
+            # منشورة. غير كده أي إصدار أقدم من الأحدث بيترفض ويرجع draft.
+            if before_created_at and str(r.get('created_at') or '') >= before_created_at:
                 continue
             apks = [a for a in r.get('assets', []) if a['name'].lower().endswith('.apk')]
             if apks:
@@ -120,10 +124,18 @@ def find_previous(repo, token, tag, pkg, cand, workdir, registry):
     read_ok = 0
     for rp in repos:
         try:
-            cands = list_apk_releases(rp, token, exclude_tag=tag)
+            every = list_apk_releases(rp, token)
+            with_drafts = list_apk_releases(rp, token, include_drafts=True)
         except Exception as e:
             problems.append('قائمة إصدارات %s: %s' % (rp, e))
             continue
+        mine = [r for r in with_drafts if r['tag'] == tag]
+        if mine:
+            # الإصدار ده منشور بالفعل (إعادة فحص): سابقه هو اللي بيتقارن بيه.
+            cands = [r for r in every
+                     if str(r['created_at']) < str(mine[0]['created_at'])]
+        else:
+            cands = [r for r in every if r['tag'] != tag]
         if not cands:
             continue
         saw_any = True

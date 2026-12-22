@@ -256,5 +256,14 @@ jobs:
       - name: إيقاف النشر لو الحارس رفض
         if: failure() && (github.event_name == 'release' || inputs.tag != '')
         run: |
+          set -euo pipefail
+          # إصدار قديم مش هو اللي بيتقدم للمستخدم: تعديل وصفه أو إعادة فحصه مش
+          # سبب يترجّع draft ويتقفل لينكه. الحلقة دي رجّعت ١١ إصدار draft في
+          # يوم واحد. الرجوع لـdraft للإصدار الأحدث المنشور بس.
+          newest="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --exclude-drafts --json tagName -q '.[0].tagName')"
+          if [ "$newest" != "${{ env.REL_TAG }}" ]; then
+            echo "::notice::الإصدار ${{ env.REL_TAG }} مش الأحدث المنشور ($newest) — مش بنرجّعه draft"
+            exit 0
+          fi
           gh release edit "${{ env.REL_TAG }}" --draft
           echo "::error::الإصدار ${{ env.REL_TAG }} رجع draft — مش منشور لحد ما يتصلح"
