@@ -1,0 +1,29 @@
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 234 tests, 2093 assertions, 0 failures ===
+BOUNDS PASSED: [bounds] checked 80 visible controls on 4 screens at 1 canvas sizes, 0 outside
+PROPS PASSED: PROPS 56 sprites, 0 outside the canvas
+APK CONTENT: project.binary, export-f4e2c9f812ce7a74237ab875d8ca03c9-bootstrap.scn, 247 textures
+MANIFEST PATCH: initialization provider moved to its own authority (1)
+MANIFEST PATCH: themed icon entry repaired
+MANIFEST PATCH: rebuilt 65940630 bytes
+MANIFEST: 2 providers, all authorities distinct (com.aladdinadv.farmworld.androidx-startup, com.aladdinadv.farmworld.fileprovider)
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.egd=file:/dev/urandom
+Runtime image imports preserved: 246; current build: 246
+versionCode            113 (want 113)
+versionName            0.10.55 (want 0.10.55)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              247 (must be >= 246)
+asset entries          959 (must be >= 878)
+extractNativeLibs      true (stored libs 0, compressed libs 4)
+certificate            81234680014119f7…
+sha256                 93079f4ea7b50b6c31684f4e284621796e93f9f6f79af8e4e6a593bd9f032289
+size                   66060713
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: bd133b0
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /tmp/farmworld-vc113.apk
+
+BUILD SUCCESSFUL - scripts/build_android_release.sh reached its last line (APK printed) with every gate PASS; exit rc=0
+sha256 93079f4ea7b50b6c31684f4e284621796e93f9f6f79af8e4e6a593bd9f032289
