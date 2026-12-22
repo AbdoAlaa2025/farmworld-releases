@@ -52,7 +52,7 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu angle_indirect
           script: |
-            PKG="${{ inputs.pkg }}" RUNS="${{ inputs.runs }}" TAPS="${{ inputs.taps }}" bash "$GITHUB_WORKSPACE/.github/scripts/update_timing.sh"
+            SKIP_UPDATE=1 PKG="${{ inputs.pkg }}" RUNS="${{ inputs.runs }}" TAPS="${{ inputs.taps }}" bash "$GITHUB_WORKSPACE/.github/scripts/update_timing.sh"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

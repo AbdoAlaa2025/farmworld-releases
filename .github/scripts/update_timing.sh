@@ -28,6 +28,11 @@ if ! adb install -r old.apk > install-old.log 2>&1; then
 	tail -20 install-old.log >> "$REPORT"
 	exit 1
 fi
+if [ "${SKIP_UPDATE:-0}" = "1" ]; then
+	# Timing session: the install-over proof is a separate run, so there is no
+	# old build to compare against here.
+	echo "timing session, the update check is skipped" | tee -a "$REPORT"
+else
 OLD_VERSION=$(field versionName)
 OLD_FIRST=$(field firstInstallTime)
 echo "old versionName: $OLD_VERSION" | tee -a "$REPORT"
@@ -55,6 +60,7 @@ if [ "$OLD_VERSION" = "$NEW_VERSION" ] || [ -z "$NEW_VERSION" ]; then
 	exit 1
 fi
 echo "RESULT: PASS update installed over the old build, data kept" | tee -a "$REPORT"
+fi
 
 echo "== cold starts ==" | tee -a "$REPORT"
 i=1
@@ -62,24 +68,29 @@ while [ "$i" -le "$RUNS" ]; do
 	adb shell am force-stop "$PKG"
 	adb logcat -c
 	adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
-	# Wait for the menu itself, not for a fixed number of seconds: the first
-	# launch after an install also does the dexopt pass and takes longer.
-	up=""
-	for w in $(seq 1 40); do
-		up=$(adb logcat -d | grep -a "boot ok" | tail -1)
-		[ -n "$up" ] && break
-		sleep 1
-	done
-	sleep 3
-	for tp in $(echo "$TAPS" | tr ';' ' '); do
-		adb shell input tap "${tp%,*}" "${tp#*,}"
-		sleep 3
-	done
+	# Tap until the farm actually loads. The menu is not up at a fixed moment
+	# after launch (the first start after an install also runs the dexopt pass),
+	# so one timed tap lands on the splash and the whole run is lost. Tapping the
+	# same spot again is harmless: before the menu it hits nothing, and we stop
+	# the moment the farm reports itself built.
+	first_x=$(echo "$TAPS" | cut -d';' -f1 | cut -d, -f1)
+	first_y=$(echo "$TAPS" | cut -d';' -f1 | cut -d, -f2)
 	line=""
-	for w in $(seq 1 25); do
-		line=$(adb logcat -d | grep -a "farm_shell._ready done" | tail -1)
+	tries=0
+	while [ "$tries" -lt 8 ]; do
+		adb shell input tap "$first_x" "$first_y"
+		for w in $(seq 1 5); do
+			line=$(adb logcat -d | grep -a "farm_shell._ready done" | tail -1)
+			[ -n "$line" ] && break
+			sleep 1
+		done
 		[ -n "$line" ] && break
-		sleep 1
+		tries=$((tries + 1))
+	done
+	# Anything after the first tap is the game's own flow (the tutorial's yes).
+	for tp in $(echo "$TAPS" | tr ';' ' ' | cut -d' ' -f2-); do
+		adb shell input tap "${tp%,*}" "${tp#*,}"
+		sleep 2
 	done
 	ready=$(echo "$line" | sed -E 's/.*done ([0-9]+) ms.*/\1/')
 	props=$(adb logcat -d | grep -a "world.props" | tail -1 | sed -E 's/.*props ([0-9]+) ms.*/\1/')
