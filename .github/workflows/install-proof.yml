@@ -1,0 +1,82 @@
+name: install-proof
+# Proves the app can install an update from inside itself: installs the build the
+# players are on, launches it, taps the update button, and checks that Android's
+# package installer took the foreground. A dead install button looks exactly like
+# a working one until someone watches the screen, so the proof is the focused
+# window name and a screenshot, not a passing exit code.
+on:
+  workflow_dispatch:
+    inputs:
+      old_apk_url:
+        description: 'APK already installed on the device'
+        required: true
+      pkg:
+        description: 'Package name'
+        required: false
+        default: 'com.aladdinadv.farmworld'
+      update_tap:
+        description: 'Where the update button is, "x,y" in device pixels'
+        required: false
+        default: '800,618'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: fetch the installed build
+        run: |
+          curl -sSL --retry 3 -o old.apk "${{ inputs.old_apk_url }}"
+          ls -l old.apk && sha256sum old.apk | tee apk-sha.txt
+      - name: emulator install proof
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu angle_indirect
+          script: |
+            set -uo pipefail
+            PKG="${{ inputs.pkg }}"
+            adb install -r old.apk | tee install-old.log
+            adb shell pm list packages | grep -F "$PKG" || { echo "RESULT: FAIL package not installed"; exit 1; }
+            adb logcat -c
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+            sleep 30
+            adb exec-out screencap -p > menu-before.png
+            adb shell input tap ${{ inputs.update_tap }}
+            sleep 20
+            adb exec-out screencap -p > update-panel.png
+            adb logcat -d | grep -i "install:" > app-install.log 2>/dev/null || true
+            adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | tee focus.txt
+            if grep -qi "packageinstaller" focus.txt; then
+              echo "RESULT: PASS android's installer took the foreground"
+            else
+              echo "RESULT: FAIL the installer did not open"; exit 1
+            fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: install-proof-${{ github.run_id }}
+          path: |
+            menu-before.png
+            update-panel.png
+            focus.txt
+            app-install.log
+            install-old.log
+            apk-sha.txt
