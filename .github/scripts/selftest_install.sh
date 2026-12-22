@@ -13,11 +13,22 @@ adb install -r app.apk 2>&1 | tee install-app.log || true
 adb shell settings put secure immersive_mode_confirmations confirmed || true
 adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow || true
 # The flag goes in as a file, not as an intent extra: measured on the emulator, a
-# launch with --es reached the app with empty arguments, so the app reads its own
-# external files folder instead, which adb can write without any permission.
+# launch with --es reached the app with empty arguments. Two places are written,
+# because the app looks in both: its own user folder (needs adb root) and its
+# external files folder (needs no permission). The app is started once first so
+# its folders exist, then stopped before the file goes in.
 printf '%s\n%s\n%s\n' "$URL" "$SHA" "$SIZE" > selftest.txt
-adb shell mkdir -p "/sdcard/Android/data/$PKG/files" || true
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" >/dev/null 2>&1 || true
+sleep 10
+adb shell am force-stop "$PKG" || true
+adb root >/dev/null 2>&1 || true
+sleep 3
+adb shell mkdir -p "/data/user/0/$PKG/files" 2>&1 | tee -a launch.log || true
+adb push selftest.txt "/data/user/0/$PKG/files/farmworld-selftest.txt" 2>&1 | tee -a launch.log || true
+adb shell chmod 644 "/data/user/0/$PKG/files/farmworld-selftest.txt" 2>&1 | tee -a launch.log || true
+adb shell mkdir -p "/sdcard/Android/data/$PKG/files" 2>&1 | tee -a launch.log || true
 adb push selftest.txt "/sdcard/Android/data/$PKG/files/farmworld-selftest.txt" 2>&1 | tee -a launch.log || true
+adb shell ls -l "/data/user/0/$PKG/files/farmworld-selftest.txt" "/sdcard/Android/data/$PKG/files/farmworld-selftest.txt" 2>&1 | tee -a launch.log || true
 adb logcat -c || true
 adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" 2>&1 | tee -a launch.log || true
 
@@ -25,7 +36,7 @@ adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUN
 i=1
 while [ "$i" -le 30 ]; do
     sleep 10
-    adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|update:|install:)" > app-update.log || true
+    adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|install:)" > app-update.log || true
     adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1 >> focus.txt || true
     if grep -qi "packageinstaller" focus.txt; then
         adb exec-out screencap -p > installer.png || true
@@ -37,7 +48,7 @@ while [ "$i" -le 30 ]; do
     fi
     i=$((i + 1))
 done
-adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|update:|install:)" | tee -a app-update.log || true
+adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|install:)" | tee -a app-update.log || true
 if grep -qi "install: VIEW intent handed to the system" app-update.log; then
     echo "RESULT: PASS the card's button reached the installer intent"
     if grep -qi "packageinstaller" focus.txt; then
