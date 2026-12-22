@@ -63,4 +63,5 @@ jobs:
             install-old.log
             installed.txt
             launch.log
+            crash.log
             apk-sha.txt
