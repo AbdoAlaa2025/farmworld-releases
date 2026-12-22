@@ -560,6 +560,8 @@ def main():
     ap.add_argument('--run-id',type=int,default=None,help='مع --print-tests-count: يقرا لوج الـrun ويطبع عدد التستات')
     ap.add_argument('--log-url',default=None,help='مع --print-tests-count: يقرا لوج منشور ويطبع عدد التستات')
     ap.add_argument('--print-tests-count',action='store_true',help='يطبع عدد التستات من لوج الـrun')
+    ap.add_argument('--tag',default=None,help='التاج اللي بيتنشر — يشغّل حارس وصف التغيير')
+    ap.add_argument('--notes-file',default=None,help='ملف الوصف اللي هيبقى جسم الإصدار')
     a=ap.parse_args()
     if a.registry.startswith('http'):
         import urllib.request
@@ -631,6 +633,35 @@ def main():
             if str(proof.get('apk_sha256') or '').lower()!=apk_sha:
                 perrs.append('apk_sha256 في الإثبات مش بصمة الملف اللي بترفعه')
             info=pinfo; errs.extend(perrs)
+
+    # ── changelog-guard: إصدار من غير سطر تغيير بيطلّع شاشة «الجديد في النسخة»
+    # فاضية عند اللاعب. بيتشغّل مع أي رفع (--tag)، وبيقبل الوصف من RELEASE_BODY
+    # أو من --notes-file أو من الإصدار المنشور نفسه، بالترتيب.
+    if a.tag:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            from changelog_guard import error_for as _changelog_error
+        except Exception as exc:  # الحارس مش موجود = مفيش بوابة، وده مرفوض
+            errs.append('حارس وصف التغيير مش موجود (%s) — الإصدار من غير وصف مرفوض' % exc)
+        else:
+            body = os.environ.get('RELEASE_BODY') or ''
+            if not body and a.notes_file and os.path.isfile(a.notes_file):
+                body = open(a.notes_file, encoding='utf-8').read()
+            if not body and a.repo:
+                token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN') or ''
+                try:
+                    import subprocess
+                    body = subprocess.run(['gh','api','repos/%s/releases/tags/%s' % (a.repo, a.tag)],
+                                          capture_output=True, text=True).stdout
+                    import json as _json
+                    body = _json.loads(body).get('body') or ''
+                except Exception:
+                    body = ''
+            cerr = _changelog_error(body, a.tag)
+            if cerr:
+                errs.append('وصف التغيير: ' + cerr)
+            else:
+                print('changelog: OK — وصف الإصدار %s مقبول' % a.tag)
 
     print(json.dumps({'package':pkg,'versionCode':vc,'cert':fp,'expected':(entry or {}).get('sha256'),
                       'lineage':si.get('lineage') or [],'v3':si.get('v3'),'v2':si.get('v2'),

@@ -109,7 +109,8 @@ cat "$tmp/test-proof.json"
 
 echo "— الحارس بيتأكد من اللوج ومن الإثبات"
 python3 "$HERE/signing_guard.py" --apk "$APK" --registry "$tmp/fp.json" \
-        --proof "$tmp/test-proof.json" --repo "$REPO" --require-proof
+        --proof "$tmp/test-proof.json" --repo "$REPO" --require-proof \
+        --tag "$TAG" --notes-file "$NOTES_FILE" || { echo "::error::الحارس رفض الإصدار $TAG — شوف الرسالة فوق" >&2; exit 1; }
 
 echo "— الرفع"
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
