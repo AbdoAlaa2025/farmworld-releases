@@ -55,6 +55,9 @@ if [ -n "$TAPS" ]; then
   for tp in $(echo "$TAPS" | tr ';' ' '); do
     i=$((i+1))
     x=${tp%,*}; y=${tp#*,}
+    # The log is cleared per tap: a stale `[App] world.` line from an earlier
+    # launch matched instantly and the late capture fired before the build.
+    adb logcat -c
     adb shell input swipe "$x" "$y" "$x" "$y" 80
     echo "$(date -u +%T) tap $i at $x,$y" >> attempts.txt
     # The frame right after the tap is the only one that can catch a screen that
