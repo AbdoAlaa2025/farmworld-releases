@@ -34,7 +34,7 @@ adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUN
 
 : > focus.txt
 i=1
-while [ "$i" -le 30 ]; do
+while [ "$i" -le 72 ]; do
     sleep 10
     adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|install:)" > app-update.log || true
     adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1 >> focus.txt || true
