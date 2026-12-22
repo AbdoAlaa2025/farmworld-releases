@@ -1,0 +1,20 @@
+rc=0
+## build
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 222 tests, 1986 assertions, 0 failures ===
+Runtime image imports preserved: 245; current build: 245
+versionCode            82 (want 82)
+versionName            0.10.23 (want 0.10.23)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              246 (must be >= 245)
+asset entries          952 (must be >= 878)
+certificate            81234680014119f7…
+sha256                 2158c870f37482a22b1d39114848726e1eb88a25214055551c81d3ad2b3e8534
+size                   63692677
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: c7ff35f
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /workspace/farmworld/build/farmworld-0.10.23-vc82.apk
+BUILD SUCCESSFUL
