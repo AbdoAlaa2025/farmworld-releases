@@ -639,8 +639,10 @@ def main():
     # أو من --notes-file أو من الإصدار المنشور نفسه، بالترتيب.
     if a.tag:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        # الحارس الموحّد من release-registry/tools/notes_gate.py: بيشترط إن الوصف
+        # يذكر رقم نسخة الإصدار نفسه، وبيحوّل الأرقام العربية قبل ما يقرا.
         try:
-            from changelog_guard import error_for as _changelog_error
+            from notes_gate import problem as _notes_problem
         except Exception as exc:  # الحارس مش موجود = مفيش بوابة، وده مرفوض
             errs.append('حارس وصف التغيير مش موجود (%s) — الإصدار من غير وصف مرفوض' % exc)
         else:
@@ -657,7 +659,7 @@ def main():
                     body = _json.loads(body).get('body') or ''
                 except Exception:
                     body = ''
-            cerr = _changelog_error(body, a.tag)
+            cerr = _notes_problem(body, a.tag)
             if cerr:
                 errs.append('وصف التغيير: ' + cerr)
             else:
