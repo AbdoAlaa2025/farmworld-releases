@@ -101,7 +101,7 @@ jobs:
           true
 
       - name: فحص إثبات التستات (لازم مربوط بـrun من GitHub)
-        if: github.event_name == 'release' || inputs.tag != ''
+        if: (github.event_name == 'release' || inputs.tag != '') && !(github.event_name == 'release' && github.event.action == 'edited' && github.event.changes.assets == null)
         run: |
           set -euo pipefail
           mkdir -p /tmp/proof
@@ -165,9 +165,9 @@ jobs:
           exit $rc
 
       - name: فحص التتابع الفعلي (مقارنة بالـAPK المنشور اللي قبله)
+        if: (github.event_name == 'release' || inputs.tag != '') && !(github.event_name == 'release' && github.event.action == 'edited' && github.event.changes.assets == null)
         # التتابع مش الشهادة بس: نفس applicationId، نفس الشهادة (أو سلسلة تدوير
         # بتوصل من شهادة المنشور القديم)، وversionCode أكبر. أي واحدة تفشل = رفض.
-        if: github.event_name == 'release' || inputs.tag != ''
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
