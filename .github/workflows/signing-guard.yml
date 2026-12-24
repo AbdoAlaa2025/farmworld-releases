@@ -264,6 +264,16 @@ jobs:
         if: failure() && (github.event_name == 'release' || inputs.tag != '')
         run: |
           set -euo pipefail
+          # الحدث بيوصل قبل ما الرفع يخلص، فالحارس بيحكم على إصدار لسه مش كامل.
+          # الحكم النهائي هو الـrun اللي publish_apk.sh بيشغّله من main بعد الرفع
+          # (وبيفشل النشر لو الحارس رفض). فمش بنرجّع draft بسبب سباق عمره دقايق.
+          if [ "${GITHUB_EVENT_NAME}" = "release" ]; then
+            age=$(( $(date -u +%s) - $(date -u -d "${{ github.event.release.created_at }}" +%s) ))
+            if [ "$age" -lt 600 ]; then
+              echo "::notice::الإصدار عمره ${age}ث — لسه في نافذة الرفع، مش بنرجّعه draft من الحدث"
+              exit 0
+            fi
+          fi
           # إصدار قديم مش هو اللي بيتقدم للمستخدم: تعديل وصفه أو إعادة فحصه مش
           # سبب يترجّع draft ويتقفل لينكه. الحلقة دي رجّعت ١١ إصدار draft في
           # يوم واحد. الرجوع لـdraft للإصدار الأحدث المنشور بس.
