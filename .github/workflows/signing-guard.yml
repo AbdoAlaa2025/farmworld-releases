@@ -105,7 +105,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/proof
-          gh release download "${{ env.REL_TAG }}" --pattern 'test-proof.json' --dir /tmp/proof || true
+          # الإصدار بيطلع «published» قبل ما الأصول تترفع، فالحدث بيدخل الحارس
+          # والأصول لسه مش موجودة. الاستنى دقيقة قبل الحكم، بدل ما الإصدار
+          # يرجع draft بسبب سباق مش عيب.
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            gh release download "${{ env.REL_TAG }}" --pattern 'test-proof.json' --dir /tmp/proof >/dev/null 2>&1 || true
+            [ -f /tmp/proof/test-proof.json ] && break
+            sleep 5
+          done
           if [ ! -f /tmp/proof/test-proof.json ]; then
             echo "::error::الإصدار مش معاه test-proof.json — النشر من غير إثبات تستات متحقق منه ممنوع"
             exit 1
