@@ -29,3 +29,5 @@ RELEASE VERIFIED (not installed, not published)
 commit: 560db46
 signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
 APK: /tmp/farmworld-vc125.apk
+
+wrapper exit: rc=0 — build_android_release.sh finished on its own, RELEASE VERIFIED above (not installed, not published)
