@@ -43,6 +43,22 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REL_TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
+      - name: كوميت الوركفلو لازم يكون هو نفسه اللي في main
+        # حدث release بياخد ملف الوركفلو من كوميت التاج مش من main، فتاج على
+        # كوميت قديم = حارس قديم = إصدار يرجع draft في صمت والتنزيل يبقى 404.
+        # أول خطوة، وقبل أي فحص تاني: لو الوركفلو مش من main نقف بصوت عالي.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          WF_SHA="${{ github.workflow_sha }}"
+          MAIN_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
+          if [ "$WF_SHA" != "$MAIN_SHA" ]; then
+            echo "::error::الوركفلو اشتغل من كوميت ${WF_SHA:0:8} مش من main (${MAIN_SHA:0:8}) — ده حارس قديم. وقفت قبل أي فحص أو رفع."
+            exit 1
+          fi
+          echo "الوركفلو من main: ${WF_SHA:0:8}"
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -284,3 +300,58 @@ jobs:
           fi
           gh release edit "${{ env.REL_TAG }}" --draft
           echo "::error::الإصدار ${{ env.REL_TAG }} رجع draft — مش منشور لحد ما يتصلح"
+
+  publish-verify:
+    # بوابة بعد النشر: الإصدار مش draft، واللينك بينزّل مجهول 200، والحجم
+    # والبصمة زي اللي في test-proof.json، والفيد نفسه بيرد 200.
+    # أي واحدة مش متحققة = أحمر بصوت عالي، مش نجاح كدّاب.
+    if: github.event_name == 'release'
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+      FEED_URL: https://farmworld-updates.pages.dev/update.json
+    steps:
+      - name: الإصدار منشور مش draft
+        run: |
+          set -euo pipefail
+          DRAFT="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq .draft)"
+          if [ "$DRAFT" != "false" ]; then
+            echo "::error::الإصدار ${TAG} لسه draft — التحديث مش هيوصل للمستخدم"
+            exit 1
+          fi
+          echo "الإصدار ${TAG} منشور (draft=$DRAFT)"
+
+      - name: التحميل المجهول والحجم والبصمة
+        run: |
+          set -euo pipefail
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern test-proof.json --dir /tmp/proof --clobber
+          WANT_SHA="$(jq -r .apk_sha256 /tmp/proof/test-proof.json)"
+          WANT_VC="$(jq -r .version_code /tmp/proof/test-proof.json)"
+          APK_NAME="$(jq -r '.assets[] | select(.name | endswith(".apk")) | .name' <<< "$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}")")"
+          WANT_SIZE="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq ".assets[] | select(.name==\"${APK_NAME}\") | .size")"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${APK_NAME}"
+          OK=0
+          for a in 1 2 3 4 5 6; do
+            CODE="$(curl -sS -L --max-time 120 -o /tmp/dl.apk -w '%{http_code}' "$URL" || true)"
+            if [ "$CODE" = "200" ]; then OK=1; break; fi
+            echo "::warning::محاولة $a من ٦ للتحميل المجهول رجّعت ${CODE:-مفيش رد}"
+            sleep $((a * 3))
+          done
+          [ "$OK" = "1" ] || { echo "::error::اللينك المجهول ${URL} مش بينزّل (آخر رد ${CODE:-مفيش})"; exit 1; }
+          GOT_SHA="$(sha256sum /tmp/dl.apk | cut -d' ' -f1)"
+          GOT_SIZE="$(stat -c%s /tmp/dl.apk)"
+          [ "$GOT_SIZE" = "$WANT_SIZE" ] || { echo "::error::الحجم اللي نزل ${GOT_SIZE} مش ${WANT_SIZE}"; exit 1; }
+          [ "$GOT_SHA" = "$WANT_SHA" ] || { echo "::error::بصمة الملف اللي نزل ${GOT_SHA} مش ${WANT_SHA}"; exit 1; }
+          echo "مجهول: 200 · ${GOT_SIZE} بايت · ${GOT_SHA} · versionCode=${WANT_VC}"
+
+      - name: الفيد بيرد 200
+        run: |
+          set -euo pipefail
+          CODE="$(curl -sS -L --max-time 30 -o /tmp/feed.json -w '%{http_code}' "$FEED_URL" || true)"
+          [ "$CODE" = "200" ] || { echo "::error::لينك الفيد ${FEED_URL} رجّع ${CODE:-مفيش رد}"; exit 1; }
+          jq -e '.version_code and .apk_url' /tmp/feed.json >/dev/null || { echo "::error::ملف الفيد مش فيه version_code/apk_url"; exit 1; }
+          FEED_VC="$(jq -r .version_code /tmp/feed.json)"
+          echo "الفيد بيرد 200 · version_code=${FEED_VC} (الفيد بيتحرك بقرار المستخدم، مش من الرفع)"
