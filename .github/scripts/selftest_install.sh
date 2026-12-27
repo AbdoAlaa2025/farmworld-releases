@@ -75,9 +75,13 @@ adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|insta
 # place that says why, so it goes into the artifact whole.
 adb logcat -d > logcat-full.txt 2>/dev/null || true
 grep -E "FATAL EXCEPTION|lowmemorykiller|OutOfMemory|ANR in com.aladdinadv|Process com.aladdinadv.farmworld .*died" logcat-full.txt | tail -20 || true
-if [ "$intent_seen" = "1" ]; then
+# الحكم من اللوج واللقطة نفسهم، مش من متغيرات اللوب: اللوب ممكن يخرج من
+# فرع النافذة قبل ما يقفل على النية، وكان بيعمل FAIL على إصدار سليم.
+INTENT_LINE="$(grep -iE 'install: (VIEW intent handed to the system|UpdateInstaller opened=true)' app-update.log | tail -1 || true)"
+WINDOW_LINE="$(grep -i 'packageinstaller' focus.txt | tail -1 || true)"
+if [ -n "$INTENT_LINE" ]; then
     echo "RESULT: PASS the card's button reached the installer intent"
-    if [ "$window_seen" = "1" ] || grep -qi "packageinstaller" focus.txt; then
+    if [ -n "$WINDOW_LINE" ]; then
         echo "RESULT: PASS android's installer took the foreground (window in installer.png)"
         exit 0
     fi
