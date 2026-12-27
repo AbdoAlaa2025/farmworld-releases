@@ -43,17 +43,30 @@ adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUN
 
 : > focus.txt
 i=1
+intent_seen=0
+window_seen=0
+intent_at=""
 while [ "$i" -le 72 ]; do
-    sleep 10
+    sleep 5
     adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|install:)|SCRIPT ERROR|Invalid call|Invalid get index" > app-update.log || true
-    adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -1 >> focus.txt || true
+    adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | head -2 >> focus.txt || true
     if grep -qi "packageinstaller" focus.txt; then
+        window_seen=1
         adb exec-out screencap -p > installer.png || true
         break
     fi
     if grep -qiE "install: (VIEW intent handed to the system|UpdateInstaller opened=true)" app-update.log; then
-        adb exec-out screencap -p > after-intent.png || true
-        break
+        intent_seen=1
+        # النية بتتسلّم قبل ما النافذة تظهر بثانية أو اتنين، فالخروج عند النية
+        # كان بيخلّي التست يقول «النافذة مش باينة» وهو أصلاً ما استناهاش.
+        if [ -z "$intent_at" ]; then
+            intent_at=$i
+            adb exec-out screencap -p > after-intent.png || true
+        fi
+        # بعد النية بنستنى ٣٠ ثانية (٦ لفّات × ٥ ثواني) للنافذة تبان.
+        if [ $((i - intent_at)) -ge 6 ]; then
+            break
+        fi
     fi
     i=$((i + 1))
 done
@@ -62,14 +75,18 @@ adb logcat -d 2>/dev/null | grep -E "\[App\] (launch args|selftest|update:|insta
 # place that says why, so it goes into the artifact whole.
 adb logcat -d > logcat-full.txt 2>/dev/null || true
 grep -E "FATAL EXCEPTION|lowmemorykiller|OutOfMemory|ANR in com.aladdinadv|Process com.aladdinadv.farmworld .*died" logcat-full.txt | tail -20 || true
-if grep -qiE "install: (VIEW intent handed to the system|UpdateInstaller opened=true)" app-update.log; then
+if [ "$intent_seen" = "1" ]; then
     echo "RESULT: PASS the card's button reached the installer intent"
-    if grep -qi "packageinstaller" focus.txt; then
-        echo "RESULT: PASS android's installer took the foreground"
-    else
-        echo "RESULT: NOTE the intent was handed over, the installer window was not seen in focus"
+    if [ "$window_seen" = "1" ] || grep -qi "packageinstaller" focus.txt; then
+        echo "RESULT: PASS android's installer took the foreground (window in installer.png)"
+        exit 0
     fi
-    exit 0
+    # الشكوى الأصلية كانت «شاشة التثبيت تفتح» — فنية اتسلّمت ونافذة مش باينة
+    # مش نجاح. بنفشل بصوت عالي ومعانا آخر حالة فوكس للتشخيص.
+    echo "RESULT: FAIL the installer window never came to the foreground in the 30s after the intent"
+    echo "--- last focus lines:"
+    tail -6 focus.txt || true
+    exit 1
 fi
 if grep -qi "install: " app-update.log; then
     echo "RESULT: FAIL the install path stopped: $(grep -i 'install: ' app-update.log | tail -1)"
