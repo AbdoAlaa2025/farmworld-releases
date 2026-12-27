@@ -18,9 +18,9 @@
     },
     {
       "from": 124,
-      "to": 143,
-      "sizeBytes": 596445,
-      "sha256": "6f8b175b54aaaacbe58708dc50dac3fa0e47ac61ce01605f20c2b291d7c760d9",
+      "to": 144,
+      "sizeBytes": 597950,
+      "sha256": "7e046ff02320bd30efc122a1562eaf93c441b687f0df371bfe33bce639dd3a9d",
       "url": "https://farmworld-updates.pages.dev/patches/from-124.patch"
     }
   ]
