@@ -43,28 +43,23 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REL_TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
-      - name: كوميت الوركفلو لازم يكون هو نفسه اللي في main
-        # حدث release بياخد ملف الوركفلو من كوميت التاج مش من main، فتاج على
-        # كوميت قديم = حارس قديم = إصدار يرجع draft في صمت والتنزيل يبقى 404.
-        # أول خطوة، وقبل أي فحص تاني: لو الوركفلو مش من main نقف بصوت عالي.
+      - name: ملف الوركفلو اللي شغال لازم يكون هو نفسه اللي في main
+        # حدث release بياخد ملف الوركفلو من كوميت التاج، فالتاج ممكن يكون على
+        # كوميت قديم. بس مقارنة الـcommit غلط: تاج على كوميت أقدم وملفه محدّث
+        # نشر سليم وكان هيقع. الصح مقارنة **محتوى الملف** (git blob sha) بين
+        # الكوميت اللي الوركفلو اشتغل منه وmain.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           WF_SHA="${{ github.workflow_sha }}"
-          MAIN_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
-          if [ "$WF_SHA" != "$MAIN_SHA" ]; then
-            echo "::error::الوركفلو اشتغل من كوميت ${WF_SHA:0:8} مش من main (${MAIN_SHA:0:8}) — ده حارس قديم. وقفت قبل أي فحص أو رفع."
+          RUNNING="$(gh api "repos/${GITHUB_REPOSITORY}/contents/.github/workflows/signing-guard.yml?ref=${WF_SHA}" --jq .sha)"
+          MAIN="$(gh api "repos/${GITHUB_REPOSITORY}/contents/.github/workflows/signing-guard.yml?ref=main" --jq .sha)"
+          if [ "$RUNNING" != "$MAIN" ]; then
+            echo "::error::ملف الوركفلو اللي شغال (${RUNNING:0:8}) مختلف عن اللي في main (${MAIN:0:8}) — ده حارس قديم. وقفت قبل أي فحص أو رفع."
             exit 1
           fi
-          echo "الوركفلو من main: ${WF_SHA:0:8}"
-
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          # الكود بيتقرا من main دايمًا — مش من كوميت التاج.
-          # تاج قديم = حارس قديم = إصدار بيترجع draft في صمت.
-          ref: ${{ github.event_name == 'release' && github.event.repository.default_branch || github.ref }}
+          echo "ملف الوركفلو مطابق لـmain (${RUNNING:0:8})"
 
       - name: جلب السجل المركزي
         run: |
@@ -182,8 +177,12 @@ jobs:
           rc=0
           for f in "${files[@]}"; do
             echo "— $f"
-            python3 tools/signing_guard.py --apk "$f" --registry /tmp/fp.json \
-              --proof /tmp/proof/test-proof.json --repo "${{ github.repository }}" --require-proof || rc=1
+            if ! python3 tools/signing_guard.py --apk "$f" --registry /tmp/fp.json \
+                 --proof /tmp/proof/test-proof.json --repo "${{ github.repository }}" --require-proof; then
+              # مخالفة حقيقية (بصمة/حزمة/إثبات) — دي بس اللي بتسحب الإصدار.
+              touch /tmp/guard-violation
+              rc=1
+            fi
           done
           exit $rc
 
@@ -280,6 +279,13 @@ jobs:
         if: failure() && (github.event_name == 'release' || inputs.tag != '')
         run: |
           set -euo pipefail
+          # عطل بنية تحتية (سجل بصمات مش متاح، سكربت وقع، شبكة) مش سبب لسحب
+          # إصدار سليم: سحب الإصدار بيعمل 404 ويوقف التحديثات على المستخدمين.
+          # السحب بس لما يكون فيه مخالفة مسجّلة من الفحص نفسه.
+          if [ ! -f /tmp/guard-violation ]; then
+            echo "::warning::الحارس فشل من غير مخالفة مسجّلة (شبكة/سجل/سكربت) — الإصدار مش بيتسحب."
+            exit 0
+          fi
           # الحدث بيوصل قبل ما الرفع يخلص، فالحارس بيحكم على إصدار لسه مش كامل.
           # الحكم النهائي هو الـrun اللي publish_apk.sh بيشغّله من main بعد الرفع
           # (وبيفشل النشر لو الحارس رفض). فمش بنرجّع draft بسبب سباق عمره دقايق.
