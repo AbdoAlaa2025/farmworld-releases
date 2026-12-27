@@ -179,7 +179,10 @@ jobs:
           echo "— الإثبات شكله سليم؛ الحارس هيتأكد من الـrun من GitHub بنفسه"
 
       - name: فحص أصول الإصدار
-        if: github.event_name == 'release' || inputs.tag != ''
+        # نفس شرط خطوة الإثبات بالظبط: تعديل وصف الإصدار (edited) من غير تغيير
+        # أصول مفيش فيه حاجة جديدة تتفحص. قبل كده كانت الخطوة دي بتشتغل لوحدها
+        # بعد ما خطوة الإثبات اتخطّت، فتفشل على إثبات مش موجود — فشل كدّاب.
+        if: (github.event_name == 'release' || inputs.tag != '') && !(github.event_name == 'release' && github.event.action == 'edited' && github.event.changes.assets == null)
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
