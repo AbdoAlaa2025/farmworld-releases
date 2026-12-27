@@ -364,7 +364,6 @@ jobs:
           set -euo pipefail
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern test-proof.json --dir /tmp/proof --clobber
           WANT_SHA="$(jq -r .apk_sha256 /tmp/proof/test-proof.json)"
-          WANT_VC="$(jq -r .version_code /tmp/proof/test-proof.json)"
           APK_NAME="$(jq -r '.assets[] | select(.name | endswith(".apk")) | .name' <<< "$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}")")"
           WANT_SIZE="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq ".assets[] | select(.name==\"${APK_NAME}\") | .size")"
           URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${APK_NAME}"
@@ -380,7 +379,7 @@ jobs:
           GOT_SIZE="$(stat -c%s /tmp/dl.apk)"
           [ "$GOT_SIZE" = "$WANT_SIZE" ] || { echo "::error::الحجم اللي نزل ${GOT_SIZE} مش ${WANT_SIZE}"; exit 1; }
           [ "$GOT_SHA" = "$WANT_SHA" ] || { echo "::error::بصمة الملف اللي نزل ${GOT_SHA} مش ${WANT_SHA}"; exit 1; }
-          echo "مجهول: 200 · ${GOT_SIZE} بايت · ${GOT_SHA} · versionCode=${WANT_VC}"
+          echo "مجهول: 200 · ${GOT_SIZE} بايت · ${GOT_SHA} · ${TAG}"
 
       - name: الفيد بيرد 200
         run: |
