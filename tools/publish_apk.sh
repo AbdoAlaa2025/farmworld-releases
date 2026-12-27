@@ -40,7 +40,12 @@ echo "— فحص سكربتات البناء (تستات بتطبع rc وتكم�
 python3 "$HERE/test_rc_scan.py" --root . || { echo "مرفوض: في سكربت بيكمّل بعد فشل تستات" >&2; exit 1; }
 
 echo "— السجل المركزي"
-curl -fsSL "$REGISTRY_URL" -o "$tmp/fp.json"
+# الخدمة بترد 503 أحيانًا. محاولة واحدة = إصدار draft في صمت، فبنجرب ٦ مرات
+# وبعدها بنفشل بصوت عالي قبل أي رفع.
+bash "$HERE/fetch_with_retry.sh" "$REGISTRY_URL" "$tmp/fp.json" || {
+  echo "::error::سجل البصمات مش متاح ($REGISTRY_URL) بعد ٦ محاولات — مش هنشر من غير فحص التوقيع." >&2; exit 1; }
+python3 -c 'import json,sys;json.load(open(sys.argv[1]))' "$tmp/fp.json" || {
+  echo "::error::سجل البصمات اللي نزل مش JSON صالح — مش هنشر من غير فحص التوقيع." >&2; exit 1; }
 
 echo "— فحص التوقيع والحزمة"
 PKG="$(python3 "$HERE/signing_guard.py" --apk "$APK" --registry "$tmp/fp.json" --check-only \
@@ -156,6 +161,33 @@ if [ -n "$CL" ] && [ "$CL" != "0" ] && [ "$CL" != "$LOCAL_SIZE" ]; then
   echo "::error::حجم لينك التحميل ($CL) مش حجم الملف ($LOCAL_SIZE)" >&2; exit 1
 fi
 echo "   التحميل شغال: $API_SIZE بايت (content-length=${CL:-غير معروف — الحجم من API مطابق})"
+
+# اللي المستخدم بيعمله: يفتح لينك التحميل من غير أي توكن. لو ده مش شغال،
+# التحديث «موجود» بس مش بيتنزّل — نفس الحادثة اللي في التطبيق التاني.
+echo "— تحقق مجهول: اللينك بينزّل من غير توكن وبنفس البصمة"
+LOCAL_SHA="$(sha256sum "$APK" | cut -d' ' -f1)"
+ANON_OK=0
+for a in 1 2 3 4 5 6; do
+  CODE="$(curl -sS -L --max-time 60 -o "$tmp/anon.apk" -w '%{http_code}' "$URL" 2>/dev/null || true)"
+  if [ "$CODE" = "200" ] && [ -s "$tmp/anon.apk" ] \
+     && [ "$(sha256sum "$tmp/anon.apk" | cut -d' ' -f1)" = "$LOCAL_SHA" ]; then
+    ANON_OK=1; break
+  fi
+  echo "   محاولة $a من ٦: التحميل المجهول رجّع ${CODE:-مفيش رد} — هستنى وأجرب تاني" >&2
+  [ "$a" = 6 ] || sleep $((a * 3))
+done
+[ "$ANON_OK" = 1 ] || {
+  echo "::error::التحميل المجهول للينك $URL مش شغال أو البصمة مش مطابقة — الإصدار مش جاهز للمستخدم." >&2; exit 1; }
+echo "   مجهول: 200 والبصمة $LOCAL_SHA مطابقة"
+
+# الفيد مش بيتحرك من هنا (قرار المستخدم: يفضل على النسخة المتثبتة عنده لحد ما
+# يثبّتها). بنطبع بس على أي نسخة هو شايف، عشان الفرق يبان في اللوج.
+FEED_URL="${FEED_URL:-https://farmworld-updates.pages.dev/update.json}"
+if FEED_JSON="$(curl -fsSL --max-time 20 "$FEED_URL" 2>/dev/null)"; then
+  echo "   الفيد ($FEED_URL): $(echo "$FEED_JSON" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("versionCode="+str(d.get("versionCode") or d.get("version_code") or "?"))' 2>/dev/null || echo "مش قروء") — مش بيتحرك من هنا"
+else
+  echo "   الفيد ($FEED_URL) مش متاح دلوقتي — ملاحظة، مش فشل رفع" >&2
+fi
 
 echo "— تشغيل البوابة من main على الإصدار (مش من كوميت التاج)"
 gh workflow run signing-guard.yml --repo "$REPO" --ref main -f tag="$TAG"
