@@ -192,6 +192,14 @@ jobs:
             echo "مفيش APK في الإصدار — مفيش حاجة تتفحص"
             exit 0
           fi
+          # حدث release بيوصل قبل ما كل الأصول تتحمّل: test-proof.json بيتحمّل
+          # بعد الـAPK بثواني. غيابه دلوقتي سباق رفع مش مخالفة، والحكم النهائي
+          # هو run سكربت النشر بعد ما الرفع يخلص.
+          if ! gh release view "${{ env.REL_TAG }}" --repo "$GITHUB_REPOSITORY" --json assets \
+               -q '.assets[].name' | grep -qx 'test-proof.json'; then
+            echo "::notice::الإصدار لسه بيترفع (test-proof.json لسه ما اتحمّلش) — مش مخالفة، ومش بنسحب الإصدار"
+            exit 0
+          fi
           rc=0
           for f in "${files[@]}"; do
             echo "— $f"
