@@ -69,9 +69,20 @@ jobs:
           ref: ${{ github.event_name == 'release' && github.event.repository.default_branch || github.ref }}
 
       - name: جلب السجل المركزي
+        # الخدمة بترد 503. محاولة واحدة كانت بتفشل الإصدار من غير مخالفة حقيقية،
+        # فبنجرب ٦ مرات. لو كلهم فشلوا الفشل بيبان أحمر — بس الإصدار مش بيتسحب
+        # لأنه عطل بنية تحتية مش مخالفة.
         run: |
           set -euo pipefail
-          curl -fsSL "$REGISTRY_URL" -o /tmp/fp.json
+          ok=0
+          for a in 1 2 3 4 5 6; do
+            if curl -fsSL --max-time 20 --retry 0 "$REGISTRY_URL" -o /tmp/fp.json && [ -s /tmp/fp.json ]; then
+              ok=1; break
+            fi
+            echo "::warning::محاولة $a من ٦ لجلب سجل البصمات فشلت"
+            [ "$a" = 6 ] || sleep $((a * 3))
+          done
+          [ "$ok" = "1" ] || { echo "::error::سجل البصمات مش متاح بعد ٦ محاولات ($REGISTRY_URL) — فحص التوقيع مش ممكن"; exit 1; }
           echo "registry version: $(jq -r '.version' /tmp/fp.json) — apps: $(jq -r '.apps | length' /tmp/fp.json)"
 
       - name: فحص سكربتات البناء (تستات بتفشل من غير ما توقف)
