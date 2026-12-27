@@ -1,0 +1,32 @@
+STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+TESTS PASSED: === summary: 262 tests, 2212 assertions, 0 failures ===
+BOUNDS PASSED: [bounds] checked 172 visible controls on 4 screens at 2 canvas sizes, 0 outside
+PROPS PASSED: PROPS 58 sprites, 0 outside the canvas
+SELF-TEST PASS: catches both assigning shapes, passes in-place and member writes
+LAMBDA CAPTURE PASS: 243 file(s), no lambda assigns a captured local
+APK CONTENT: project.binary, export-f4e2c9f812ce7a74237ab875d8ca03c9-bootstrap.scn, 247 textures
+MANIFEST PATCH: initialization provider moved to its own authority (1)
+MANIFEST PATCH: themed icon entry repaired
+MANIFEST PATCH: rebuilt 65861929 bytes
+MANIFEST: 2 providers, all authorities distinct (com.aladdinadv.farmworld.androidx-startup, com.aladdinadv.farmworld.fileprovider)
+INJECT: classes2.dex written
+INJECT: UpdateInstaller, PatchApplier in classes2.dex (7168 bytes)
+INSTALLER DEX: injected and verified inside the APK
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.egd=file:/dev/urandom
+Runtime image imports preserved: 246; current build: 246
+versionCode            143 (want 143)
+versionName            0.10.85 (want 0.10.85)
+debuggable             0 (must be 0)
+Almarai entries        2 (must be >= 2)
+art .ctex              247 (must be >= 246)
+asset entries          965 (must be >= 878)
+extractNativeLibs      true (stored libs 0, compressed libs 4)
+certificate            81234680014119f7…
+sha256                 8e47f23624bb97010b14bc5f3d5873ee8f43ca7704c9556c219d55cbb3cbd807
+size                   65975228
+APK CHECK: PASS
+RELEASE VERIFIED (not installed, not published)
+commit: 55cecf9
+signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
+APK: /tmp/farmworld-vc143.apk
+wrapper exit: rc=0
