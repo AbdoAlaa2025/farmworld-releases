@@ -1,6 +1,6 @@
 STAMPED build_info.gd: 131 bytes, signer 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
 TESTS PASSED: === summary: 295 tests, 4508 assertions, 0 failures ===
-BOUNDS PASSED: [bounds] checked 176 visible controls on 4 screens at 2 canvas sizes, 0 outside
+BOUNDS PASSED: [bounds] checked 174 visible controls on 4 screens at 2 canvas sizes, 0 outside
 PROPS PASSED: PROPS 102 sprites, 0 outside the canvas
 SELF-TEST PASS: catches both assigning shapes, passes in-place and member writes
 LAMBDA CAPTURE PASS: 255 file(s), no lambda assigns a captured local
@@ -22,10 +22,11 @@ art .ctex              247 (must be >= 246)
 asset entries          967 (must be >= 878)
 extractNativeLibs      true (stored libs 0, compressed libs 4)
 certificate            81234680014119f7…
-sha256                 5db4dbeb2bbedc7110cf430afc74570c9890f1d9e20958fb992c3e63b682cb8a
+sha256                 bc1592973d20969c00c03609131dbdaeac0a5fb976c4c64dc918bf443660390c
 size                   66008167
 APK CHECK: PASS
 RELEASE VERIFIED (not installed, not published)
 commit: ff0491d
 signer: 81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95
 APK: /tmp/farmworld-vc147.apk
+wrapper exit: rc=0
