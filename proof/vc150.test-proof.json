@@ -1,0 +1,13 @@
+{
+  "project": "farmworld",
+  "commit": "60cc90c",
+  "version_code": 150,
+  "version_name": "0.10.92",
+  "tests_rc": 0,
+  "tests_command": "godot --headless --path . --script res://tests/run_tests.gd",
+  "summary": "330 tests, 4243 assertions, 0 failures",
+  "ran_at": "2026-12-29T14:08:05Z",
+  "dirty_files": [
+    "scripts/build_android_release.sh"
+  ]
+}

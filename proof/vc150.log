@@ -1,0 +1,1109 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== FARM WORLD test run ===
+-- suite: AwaitTimeouts (3 tests)
+PASS  AwaitTimeouts.test_every_await_can_end_by_itself (1 assertions)
+PASS  AwaitTimeouts.test_the_loading_card_reports_a_real_percentage (4 assertions)
+PASS  AwaitTimeouts.test_the_portrait_warm_up_is_bounded (4 assertions)
+-- suite: SceneLoads (5 tests)
+PASS  SceneLoads.test_farm_scene_instantiates (2 assertions)
+PASS  SceneLoads.test_farm_scene_script_parses (1 assertions)
+PASS  SceneLoads.test_the_overlap_rule_names_the_two_elements_that_collide (2 assertions)
+PASS  SceneLoads.test_the_toast_slot_does_not_depend_on_anything_in_the_world (5 assertions)
+PASS  SceneLoads.test_touching_edges_are_not_a_collision (1 assertions)
+-- suite: ScriptsCompile (2 tests)
+PASS  ScriptsCompile.test_every_script_under_scripts_compiles (2 assertions)
+PASS  ScriptsCompile.test_every_test_file_is_registered (3 assertions)
+-- suite: Away summary (7 tests)
+PASS  Away summary.test_a_long_gap_with_nothing_ready_is_silent (1 assertions)
+PASS  Away summary.test_body_only_names_what_happened (7 assertions)
+PASS  Away summary.test_counted_sentences_agree_with_their_number (5 assertions)
+PASS  Away summary.test_each_count_alone_is_enough (3 assertions)
+PASS  Away summary.test_gap_wording_matches_the_scale (5 assertions)
+PASS  Away summary.test_short_gaps_never_show_the_card (3 assertions)
+PASS  Away summary.test_the_four_forms (7 assertions)
+-- suite: Upgrades (7 tests)
+PASS  Upgrades.test_a_new_store_starts_at_the_base_capacity (3 assertions)
+PASS  Upgrades.test_a_paid_upgrade_raises_the_cap_and_charges_once (5 assertions)
+PASS  Upgrades.test_an_old_save_without_a_tier_still_loads (3 assertions)
+PASS  Upgrades.test_the_barn_buys_one_place_at_a_time (3 assertions)
+PASS  Upgrades.test_the_new_tier_survives_a_save (3 assertions)
+PASS  Upgrades.test_without_coins_nothing_moves (5 assertions)
+PASS  Upgrades.test_without_goods_the_coins_are_not_taken (3 assertions)
+-- suite: CropGrowth (10 tests)
+PASS  CropGrowth.test_after_completion_and_harvest (4 assertions)
+PASS  CropGrowth.test_before_completion (3 assertions)
+PASS  CropGrowth.test_cannot_double_plant (2 assertions)
+PASS  CropGrowth.test_corrupt_save_record (1 assertions)
+PASS  CropGrowth.test_empty_plot (4 assertions)
+PASS  CropGrowth.test_exact_completion (3 assertions)
+PASS  CropGrowth.test_invalid_duration (5 assertions)
+PASS  CropGrowth.test_save_and_restore (5 assertions)
+PASS  CropGrowth.test_valid_planting (4 assertions)
+PASS  CropGrowth.test_watering_and_fertilizer (6 assertions)
+-- suite: CropData (5 tests)
+PASS  CropData.test_a_crop_can_belong_to_one_island (6 assertions)
+PASS  CropData.test_a_seed_is_only_sold_on_its_island (7 assertions)
+PASS  CropData.test_every_crop_is_balanced (54 assertions)
+PASS  CropData.test_invalid_definition_is_rejected (2 assertions)
+PASS  CropData.test_real_data_loads (6 assertions)
+-- suite: GameTime (4 tests)
+PASS  GameTime.test_clock_rollback_detected (2 assertions)
+PASS  GameTime.test_elapsed_basic (3 assertions)
+PASS  GameTime.test_forward_jump_is_capped (1 assertions)
+PASS  GameTime.test_implausible_epoch (3 assertions)
+-- suite: LocalizationAudit (6 tests)
+PASS  LocalizationAudit.test_all_placeholders_resolve (4 assertions)
+PASS  LocalizationAudit.test_arabic_input_normalises_to_latin (2 assertions)
+PASS  LocalizationAudit.test_locale_values_have_no_arabic_digits (869 assertions)
+PASS  LocalizationAudit.test_numbers_read_in_thousands_with_latin_digits (9 assertions)
+PASS  LocalizationAudit.test_scene_texts_use_latin_numerals (30 assertions)
+PASS  LocalizationAudit.test_source_code_carries_no_arabic_digits (2 assertions)
+-- suite: LocaleKeys (3 tests)
+PASS  LocaleKeys.test_both_languages_carry_the_same_keys (3 assertions)
+PASS  LocaleKeys.test_every_key_the_code_asks_for_exists (2 assertions)
+PASS  LocaleKeys.test_no_value_is_just_its_key (1 assertions)
+-- suite: TypographyAudit (4 tests)
+PASS  TypographyAudit.test_floor_is_defined (2 assertions)
+PASS  TypographyAudit.test_no_ui_font_below_the_floor (133 assertions)
+PASS  TypographyAudit.test_no_zero_count_is_printed_as_a_bare_digit (3 assertions)
+PASS  TypographyAudit.test_numeric_labels_use_the_numeric_size (2 assertions)
+-- suite: Inventory (6 tests)
+PASS  Inventory.test_add_and_remove (5 assertions)
+PASS  Inventory.test_capacity_limit (6 assertions)
+PASS  Inventory.test_invalid_quantity_rejected (3 assertions)
+PASS  Inventory.test_remove_more_than_owned (3 assertions)
+PASS  Inventory.test_save_round_trip (4 assertions)
+PASS  Inventory.test_unknown_item_rejected (2 assertions)
+-- suite: Economy (6 tests)
+PASS  Economy.test_add_and_spend (4 assertions)
+PASS  Economy.test_balance_never_negative (1 assertions)
+PASS  Economy.test_duplicate_transaction_id (3 assertions)
+PASS  Economy.test_history_records_successful_only (3 assertions)
+PASS  Economy.test_insufficient_funds (3 assertions)
+PASS  Economy.test_zero_and_negative_rejected (4 assertions)
+-- suite: EconomyIntegrity (7 tests)
+PASS  EconomyIntegrity.test_balance_cannot_go_negative_under_repeated_spends (3 assertions)
+PASS  EconomyIntegrity.test_bundle_applies_every_line (3 assertions)
+PASS  EconomyIntegrity.test_bundle_duplicate_tx_rejected (3 assertions)
+PASS  EconomyIntegrity.test_bundle_spends_all_or_nothing (4 assertions)
+PASS  EconomyIntegrity.test_grant_once_pays_only_once (5 assertions)
+PASS  EconomyIntegrity.test_grant_once_survives_reload (6 assertions)
+PASS  EconomyIntegrity.test_tx_ids_survive_reload (2 assertions)
+-- suite: FarmService (15 tests)
+PASS  FarmService.test_full_storage_keeps_crop (3 assertions)
+PASS  FarmService.test_growth_continues_offline (2 assertions)
+PASS  FarmService.test_harvest_before_ready (3 assertions)
+PASS  FarmService.test_harvest_leaves_weeds_and_cleaning_removes_them (5 assertions)
+PASS  FarmService.test_harvest_when_ready (7 assertions)
+PASS  FarmService.test_owned_seed_is_always_plantable (2 assertions)
+PASS  FarmService.test_plant_with_last_seed (5 assertions)
+PASS  FarmService.test_plant_without_seeds (3 assertions)
+PASS  FarmService.test_plow_empty_plot (5 assertions)
+PASS  FarmService.test_plow_refuses_a_planted_plot (2 assertions)
+PASS  FarmService.test_plowed_soil_grows_faster (6 assertions)
+PASS  FarmService.test_repeated_harvest_taps (5 assertions)
+PASS  FarmService.test_soil_state_survives_a_save (2 assertions)
+PASS  FarmService.test_two_crops_in_a_row (7 assertions)
+PASS  FarmService.test_weeds_slow_the_next_crop (4 assertions)
+-- suite: LandService (10 tests)
+PASS  LandService.test_clear_tool_removes_a_crop_but_not_a_ready_one (5 assertions)
+PASS  LandService.test_every_plot_can_be_planted (2 assertions)
+PASS  LandService.test_grid_comes_from_data (7 assertions)
+PASS  LandService.test_no_plot_asks_for_a_level (32 assertions)
+PASS  LandService.test_plowing_costs_five_coins_once (6 assertions)
+PASS  LandService.test_plowing_refused_without_coins (4 assertions)
+PASS  LandService.test_swap_works_on_any_two_plots (2 assertions)
+PASS  LandService.test_swapping_two_tiles_moves_them_and_survives_a_save (5 assertions)
+PASS  LandService.test_the_whole_grid_survives_save_and_load (4 assertions)
+PASS  LandService.test_tiles_start_on_their_own_cell (3 assertions)
+-- suite: Build (8 tests)
+PASS  Build.test_a_second_building_on_the_same_tile_is_refused (1 assertions)
+PASS  Build.test_building_on_a_crop_is_refused (3 assertions)
+PASS  Build.test_catalog_has_buildings (1 assertions)
+PASS  Build.test_empty_tile_is_buildable (1 assertions)
+PASS  Build.test_every_plot_accepts_a_building (1 assertions)
+PASS  Build.test_placement_charges_once_and_sticks (5 assertions)
+PASS  Build.test_remove_frees_the_tile (1 assertions)
+PASS  Build.test_save_round_trip_keeps_buildings (2 assertions)
+-- suite: Tools (10 tests)
+PASS  Tools.test_legacy_levels_are_preserved_without_recharging (4 assertions)
+PASS  Tools.test_level_caps_and_no_charge_past_the_top (2 assertions)
+PASS  Tools.test_levels_survive_a_reload (3 assertions)
+PASS  Tools.test_no_coins_no_upgrade (2 assertions)
+PASS  Tools.test_plain_can_is_the_old_behaviour (2 assertions)
+PASS  Tools.test_sickle_widens_the_harvest (1 assertions)
+PASS  Tools.test_third_level_owns_a_new_effect_and_stale_quote_is_free (14 assertions)
+PASS  Tools.test_upgrade_costs_once_and_changes_the_water (5 assertions)
+PASS  Tools.test_upgrade_reaches_the_crop (1 assertions)
+PASS  Tools.test_upgrade_requires_wallet (1 assertions)
+-- suite: Decor (2 tests)
+PASS  Decor.test_buy_level_price_and_copy_limits (6 assertions)
+PASS  Decor.test_separate_pads_move_rotate_store_and_reload (10 assertions)
+-- suite: Shop deal (7 tests)
+PASS  Shop deal.test_month_boundary_advances_rotation (1 assertions)
+PASS  Shop deal.test_normal_shelf_price_for_the_same_seed_is_unchanged (3 assertions)
+PASS  Shop deal.test_old_offer_never_charges (2 assertions)
+PASS  Shop deal.test_the_deal_is_one_seed_of_the_catalogue (3 assertions)
+PASS  Shop deal.test_the_next_day_rolls_on (1 assertions)
+PASS  Shop deal.test_the_price_charged_is_the_deal_price (4 assertions)
+PASS  Shop deal.test_the_same_day_gives_the_same_deal (2 assertions)
+-- suite: Special shop (5 tests)
+PASS  Special shop.test_buy_and_use_fertilizer (10 assertions)
+PASS  Special shop.test_buy_apply_and_save_growth_boost (8 assertions)
+PASS  Special shop.test_currency_words_for_arabic_shop (6 assertions)
+PASS  Special shop.test_full_storage_does_not_spend_gems (2 assertions)
+PASS  Special shop.test_insufficient_gems_does_not_deliver (2 assertions)
+-- suite: Gem rewards (3 tests)
+PASS  Gem rewards.test_daily_gift_cannot_repeat_early_and_wallet_reload_preserves_receipt (11 assertions)
+PASS  Gem rewards.test_each_level_pays_once_in_same_session (3 assertions)
+PASS  Gem rewards.test_two_levels_at_once_pay_two_gems (2 assertions)
+-- suite: Fruit trees (4 tests)
+PASS  Fruit trees.test_catalogue_and_unlock (7 assertions)
+PASS  Fruit trees.test_full_storage_keeps_the_fruit_ready (3 assertions)
+PASS  Fruit trees.test_original_tree_seed_keeps_single_crop_behaviour (3 assertions)
+PASS  Fruit trees.test_sapling_stays_and_fruits_again_after_load (11 assertions)
+-- suite: BarnService (8 tests)
+PASS  BarnService.test_animal_data_loads (14 assertions)
+PASS  BarnService.test_barn_is_saved_by_the_save_service (4 assertions)
+PASS  BarnService.test_barn_survives_save_and_load (4 assertions)
+PASS  BarnService.test_collect_pays_only_once (4 assertions)
+PASS  BarnService.test_every_animal_product_exists_in_the_items (12 assertions)
+PASS  BarnService.test_feed_charges_once_and_starts_the_cycle (5 assertions)
+PASS  BarnService.test_feed_refused_without_coins (3 assertions)
+PASS  BarnService.test_production_completes_while_the_app_is_closed (6 assertions)
+-- suite: AnimalsCatalog (7 tests)
+PASS  AnimalsCatalog.test_buy_row_is_cheapest_first (9 assertions)
+PASS  AnimalsCatalog.test_every_animal_can_be_bought_at_some_level (18 assertions)
+PASS  AnimalsCatalog.test_every_animal_in_the_data_has_a_buy_button (10 assertions)
+PASS  AnimalsCatalog.test_every_buy_button_points_at_a_real_animal (9 assertions)
+PASS  AnimalsCatalog.test_purchase_conditions_are_decided_in_the_service (6 assertions)
+PASS  AnimalsCatalog.test_the_barn_header_says_used_before_capacity (3 assertions)
+PASS  AnimalsCatalog.test_the_barn_refuses_a_locked_animal_without_touching_coins (3 assertions)
+-- suite: FactoryService (5 tests)
+PASS  FactoryService.test_batch_refused_without_inputs_and_nothing_is_lost (3 assertions)
+PASS  FactoryService.test_batch_takes_inputs_and_finishes_on_time (6 assertions)
+PASS  FactoryService.test_collect_pays_once (4 assertions)
+PASS  FactoryService.test_factory_data_loads (3 assertions)
+PASS  FactoryService.test_factory_state_survives_save_and_load (2 assertions)
+-- suite: SaveService (6 tests)
+PASS  SaveService.test_checksum_rejects_tampering (2 assertions)
+ERROR: Parse JSON failed. Error at line 0: Unterminated string
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] _read_document (res://scripts/persistence/save_service.gd:271)
+       [1] load_game (res://scripts/persistence/save_service.gd:161)
+       [2] test_corrupt_main_falls_back_to_backup (res://tests/unit/test_save_service.gd:65)
+       [3] _initialize (res://tests/run_tests.gd:133)
+PASS  SaveService.test_corrupt_main_falls_back_to_backup (5 assertions)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_full_round_trip_compares_every_field (res://tests/unit/test_save_service.gd:108)
+       [2] _initialize (res://tests/run_tests.gd:133)
+---- save round trip: field by field ----
+snapshot fields compared: 50, mismatches: 0
+RESULT: every saved field came back identical
+PASS  SaveService.test_full_round_trip_compares_every_field (6 assertions)
+PASS  SaveService.test_growth_survives_reload (3 assertions)
+PASS  SaveService.test_no_valid_save_reports_cleanly (2 assertions)
+PASS  SaveService.test_save_and_reload (6 assertions)
+-- suite: SaveMigrations (3 tests)
+PASS  SaveMigrations.test_old_save_file_loads_with_the_farm_intact (6 assertions)
+PASS  SaveMigrations.test_save_from_a_newer_build_is_refused (1 assertions)
+PASS  SaveMigrations.test_version_one_document_is_upgraded (11 assertions)
+-- suite: ProfileText (4 tests)
+PASS  ProfileText.test_land_is_not_the_other_way_round (2 assertions)
+PASS  ProfileText.test_land_puts_the_players_number_first (4 assertions)
+PASS  ProfileText.test_xp_at_the_top_of_the_curve_says_so (2 assertions)
+PASS  ProfileText.test_xp_below_the_top_still_counts (1 assertions)
+-- suite: Progression (5 tests)
+PASS  Progression.test_card_level_matches_hud_and_saved_level (32 assertions)
+PASS  Progression.test_harvest_reward_line_has_no_leading_plus (2 assertions)
+PASS  Progression.test_level_info_progress (2 assertions)
+PASS  Progression.test_levels_from_data (6 assertions)
+PASS  Progression.test_unlock_gate (3 assertions)
+-- suite: Updater (20 tests)
+[App] update: verify entry result=0 code=200 state=0 body=0
+[App] update: VERIFY SKIPPED state=0 -> declared failure
+[App] update: سبب التوقف — التحقق من الملف ضاع في نص الطريق، فالتحديث اتلغى بدل ما يفضل مستني. (reason=verify_state_lost)
+PASS  Updater.test_a_verify_out_of_state_fails_instead_of_hanging (3 assertions)
+PASS  Updater.test_background_check_keeps_verified_state (2 assertions)
+[App] update: verify entry result=0 code=404 state=3 body=0
+[App] update: سبب التوقف — السيرفر مردّش على التنزيل — جرّب تاني بعد شوية. (reason=download_http_0_404)
+[App] update: verify entry result=0 code=200 state=3 body=0
+[App] update: VERIFY FAILED size_mismatch size=2 want=3 sha=fb8e20fc2e4c3f248c60c39bd652f3c1347298bb977b8b4d5903b85055620603
+[App] update: سبب التوقف — الملف اللي نزل حجمه مش زي المتوقع. (reason=size_mismatch)
+[App] update: verify entry result=0 code=200 state=3 body=0
+[App] update: VERIFY FAILED sha_mismatch size=3 want=3 sha=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9
+[App] update: سبب التوقف — الملف اللي نزل مش هو الملف الصح (البصمة مختلفة). (reason=sha_mismatch)
+[App] update: verify entry result=0 code=200 state=3 body=0
+[App] update: VERIFIED user://fixture.apk
+PASS  Updater.test_download_promotion_checks_response_size_and_hash (12 assertions)
+PASS  Updater.test_download_retries_the_other_source_for_the_same_version (3 assertions)
+PASS  Updater.test_every_failure_speaks_arabic_in_the_log (70 assertions)
+PASS  Updater.test_failure_is_recorded (4 assertions)
+PASS  Updater.test_fresh_state_reports_never (2 assertions)
+[App] update: سبب التوقف — مفيش ملف اتأكد إنه سليم يتثبت. (reason=no_verified_file)
+PASS  Updater.test_install_requires_verified_file (3 assertions)
+PASS  Updater.test_last_check_line_uses_latin_digits (3 assertions)
+PASS  Updater.test_manifest_carries_the_signer (2 assertions)
+PASS  Updater.test_manifest_source_order (4 assertions)
+PASS  Updater.test_manifest_validation (5 assertions)
+PASS  Updater.test_newest_manifest_wins_whatever_the_order (3 assertions)
+PASS  Updater.test_one_word_per_state (6 assertions)
+PASS  Updater.test_selftest_flag_is_read_from_launch_arguments (5 assertions)
+PASS  Updater.test_sha256_missing_file (2 assertions)
+PASS  Updater.test_sha256_of_file (2 assertions)
+PASS  Updater.test_signer_mismatch_is_refused (5 assertions)
+SCRIPT ERROR: Invalid assignment of property or key '_center' with value of type 'VBoxContainer' on a base object of type 'Control (bootstrap.gd)'.
+          at: test_the_update_card_hides_the_boot_bar_and_its_line (res://tests/unit/test_updater.gd:214)
+          GDScript backtrace (most recent call first):
+              [0] test_the_update_card_hides_the_boot_bar_and_its_line (res://tests/unit/test_updater.gd:214)
+              [1] _initialize (res://tests/run_tests.gd:133)
+PASS  Updater.test_the_update_card_hides_the_boot_bar_and_its_line (0 assertions)
+PASS  Updater.test_version_comparison (3 assertions)
+-- suite: Update panel (4 tests)
+PASS  Update panel.test_hundred_percent_says_installing_not_downloading (3 assertions)
+PASS  Update panel.test_progress_is_ignored_once_the_download_is_done (3 assertions)
+PASS  Update panel.test_the_button_stays_dead_through_a_late_progress_event (9 assertions)
+PASS  Update panel.test_the_installing_text_exists_in_both_languages (2 assertions)
+-- suite: Islands (22 tests)
+PASS  Islands.test_a_fresh_island_opens_its_first_plots (4 assertions)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_a_new_player_can_actually_open_the_first_island (res://tests/unit/test_islands.gd:422)
+       [2] _initialize (res://tests/run_tests.gd:133)
+first-island: opened at action 153 (level=10, deliveries=44, coins=21029)
+first-island probe: actions=153 harvests=108 planted=108 coins=21029 level=10 xp=2291 delivered=44
+first-island requirements: level=true fee=true (need level 10, 4000 coins)
+PASS  Islands.test_a_new_player_can_actually_open_the_first_island (5 assertions)
+PASS  Islands.test_a_new_product_shows_up_in_the_island_row_without_touching_the_screen (4 assertions)
+PASS  Islands.test_an_old_save_keeps_the_islands_it_already_played (3 assertions)
+PASS  Islands.test_definitions_come_from_data (5 assertions)
+PASS  Islands.test_each_island_keeps_its_own_crops (9 assertions)
+PASS  Islands.test_each_island_keeps_its_own_field (11 assertions)
+PASS  Islands.test_every_condition_on_the_screen_actually_blocks (12 assertions)
+PASS  Islands.test_every_listed_product_is_one_the_shop_actually_offers (9 assertions)
+PASS  Islands.test_expanding_another_island_does_not_touch_home (7 assertions)
+PASS  Islands.test_island_needs_the_level_first (4 assertions)
+PASS  Islands.test_locked_island_cannot_be_entered (5 assertions)
+PASS  Islands.test_nothing_leaks_between_islands (147 assertions)
+PASS  Islands.test_save_shape_round_trip (8 assertions)
+PASS  Islands.test_the_arrival_line_carries_the_island_name (8 assertions)
+PASS  Islands.test_the_fee_is_the_gate_and_it_names_the_shortfall (7 assertions)
+PASS  Islands.test_the_saved_document_carries_each_island_field (5 assertions)
+PASS  Islands.test_the_screen_names_every_missing_condition_at_once (6 assertions)
+[App] island grass recoloured river (256, 256)
+PASS  Islands.test_the_world_is_built_from_the_island_definition (16 assertions)
+PASS  Islands.test_unlock_charges_the_fee_exactly_once (6 assertions)
+PASS  Islands.test_unlock_refuses_when_the_coins_are_short (2 assertions)
+PASS  Islands.test_unlock_thresholds (10 assertions)
+-- suite: Diag (3 tests)
+PASS  Diag.test_crash_file_is_written (5 assertions)
+PASS  Diag.test_stages_are_recorded_and_reported (4 assertions)
+PASS  Diag.test_transcript_survives_a_flood (1 assertions)
+-- suite: WorldPlacement (4 tests)
+PASS  WorldPlacement.test_bank_rocks_sit_on_the_edge (6 assertions)
+PASS  WorldPlacement.test_dry_land_pushes_a_prop_out_of_the_water (2 assertions)
+PASS  WorldPlacement.test_no_prop_stands_in_the_water (21 assertions)
+PASS  WorldPlacement.test_pond_geometry_is_known (3 assertions)
+-- suite: BootSaves (4 tests)
+PASS  BootSaves.test_an_old_save_is_kept_aside_never_deleted (4 assertions)
+ERROR: Parse JSON failed. Error at line 0: Unknown error getting token
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] _read_document (res://scripts/persistence/save_service.gd:271)
+       [1] load_game (res://scripts/persistence/save_service.gd:161)
+       [2] test_empty_file_is_refused_not_crashing (res://tests/unit/test_boot_saves.gd:39)
+       [3] _initialize (res://tests/run_tests.gd:133)
+PASS  BootSaves.test_empty_file_is_refused_not_crashing (2 assertions)
+ERROR: Parse JSON failed. Error at line 0: Expected '}'
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] _read_document (res://scripts/persistence/save_service.gd:271)
+       [1] load_game (res://scripts/persistence/save_service.gd:161)
+       [2] test_half_written_json_is_refused (res://tests/unit/test_boot_saves.gd:48)
+       [3] _initialize (res://tests/run_tests.gd:133)
+PASS  BootSaves.test_half_written_json_is_refused (1 assertions)
+PASS  BootSaves.test_no_save_file_starts_clean (3 assertions)
+-- suite: BootCardScreen (5 tests)
+PASS  BootCardScreen.test_a_short_card_still_gets_a_fit_or_a_refusal (1 assertions)
+PASS  BootCardScreen.test_the_name_and_the_year_do_not_move_between_the_two_states (4 assertions)
+PASS  BootCardScreen.test_the_name_and_the_year_fit_above_the_card (3 assertions)
+PASS  BootCardScreen.test_the_name_and_the_year_stay_on_screen (3 assertions)
+PASS  BootCardScreen.test_what_the_card_covers_is_hidden (3 assertions)
+-- suite: Shop (12 tests)
+PASS  Shop.test_buy_seeds (3 assertions)
+PASS  Shop.test_buy_without_coins (3 assertions)
+PASS  Shop.test_catalogue_covers_nine_categories (3 assertions)
+PASS  Shop.test_full_storage_refunds (2 assertions)
+PASS  Shop.test_implemented_tabs_are_ready (10 assertions)
+PASS  Shop.test_locked_crop_cannot_be_bought (3 assertions)
+PASS  Shop.test_max_affordable_matches_the_wallet (2 assertions)
+PASS  Shop.test_purchase_is_atomic_and_charged_once (3 assertions)
+PASS  Shop.test_purchase_refunds_when_storage_is_full (2 assertions)
+PASS  Shop.test_seed_products_are_complete (109 assertions)
+PASS  Shop.test_sell_item (4 assertions)
+PASS  Shop.test_the_level_on_the_card_is_the_level_the_service_enforces (6 assertions)
+-- suite: Missions (5 tests)
+PASS  Missions.test_achievement_unlocks_at_target (4 assertions)
+PASS  Missions.test_claim_pays_once (5 assertions)
+PASS  Missions.test_claim_refused_before_completion (2 assertions)
+PASS  Missions.test_data_has_missions_and_achievements (14 assertions)
+PASS  Missions.test_progress_comes_from_counters (3 assertions)
+-- suite: Mail (4 tests)
+PASS  Mail.test_claim_pays_once (6 assertions)
+PASS  Mail.test_full_storage_refunds_the_gift (4 assertions)
+PASS  Mail.test_messages_load (5 assertions)
+PASS  Mail.test_unread_then_read (2 assertions)
+-- suite: OrderService (8 tests)
+PASS  OrderService.test_board_fills_three_slots (11 assertions)
+PASS  OrderService.test_data_loads (2 assertions)
+PASS  OrderService.test_deliver_pays_once (5 assertions)
+PASS  OrderService.test_deliver_refuses_without_goods (4 assertions)
+PASS  OrderService.test_expired_order_refuses (2 assertions)
+PASS  OrderService.test_slots_respect_level (3 assertions)
+PASS  OrderService.test_state_round_trip (5 assertions)
+PASS  OrderService.test_the_first_order_pays_coins_and_no_land (4 assertions)
+-- suite: CropCare (5 tests)
+PASS  CropCare.test_fertilize_costs_coins (3 assertions)
+PASS  CropCare.test_fertilize_without_coins (3 assertions)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_water_and_fertilize_stack (res://tests/unit/test_crop_care.gd:50)
+       [2] _initialize (res://tests/run_tests.gd:133)
+PASS  CropCare.test_water_and_fertilize_stack (1 assertions)
+PASS  CropCare.test_water_empty_plot (1 assertions)
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1928)
+   GDScript backtrace (most recent call first):
+       [0] water (res://scripts/farming/farm_service.gd:217)
+       [1] test_water_once (res://tests/unit/test_crop_care.gd:18)
+       [2] _initialize (res://tests/run_tests.gd:133)
+PASS  CropCare.test_water_once (3 assertions)
+-- suite: NewPlayerJourney (4 tests)
+PASS  NewPlayerJourney.test_first_launch_gives_what_the_first_hour_needs (6 assertions)
+PASS  NewPlayerJourney.test_full_journey_to_first_harvest (11 assertions)
+PASS  NewPlayerJourney.test_journey_survives_closing_the_app (5 assertions)
+PASS  NewPlayerJourney.test_seed_panel_always_has_something_actionable (1 assertions)
+-- suite: ScrollHint (4 tests)
+PASS  ScrollHint.test_hint_hides_at_the_end (2 assertions)
+PASS  ScrollHint.test_hint_hides_when_everything_fits (1 assertions)
+PASS  ScrollHint.test_hint_shows_while_there_is_more_below (1 assertions)
+PASS  ScrollHint.test_hint_survives_a_missing_bar (1 assertions)
+-- suite: ListFit (4 tests)
+PASS  ListFit.test_content_bottom_is_the_last_card (1 assertions)
+PASS  ListFit.test_empty_list_is_safe (3 assertions)
+PASS  ListFit.test_fit_height_stops_on_a_card_boundary (3 assertions)
+PASS  ListFit.test_snap_picks_the_nearest_card_top (3 assertions)
+-- suite: IslandsWater (2 tests)
+PASS  IslandsWater.test_no_island_puts_water_on_the_field (11 assertions)
+PASS  IslandsWater.test_the_check_catches_water_in_the_middle (3 assertions)
+-- suite: IslandsData (3 tests)
+PASS  IslandsData.test_every_island_colour_is_a_real_colour (16 assertions)
+PASS  IslandsData.test_every_island_has_a_name_and_a_level (10 assertions)
+PASS  IslandsData.test_the_home_island_is_the_first_one_and_free (2 assertions)
+-- suite: LandMigration (9 tests)
+PASS  LandMigration.test_a_bigger_old_save_is_never_shrunk (4 assertions)
+PASS  LandMigration.test_a_building_keeps_its_plot_and_its_cell_across_a_load (4 assertions)
+PASS  LandMigration.test_a_growing_crop_pays_seeds_plus_half_its_value (2 assertions)
+PASS  LandMigration.test_a_legacy_save_without_cells_comes_back_row_major (2 assertions)
+PASS  LandMigration.test_a_ready_crop_pays_seeds_plus_its_full_value (2 assertions)
+PASS  LandMigration.test_a_small_island_save_grows_to_the_standard_grid_and_keeps_every_plot (4 assertions)
+PASS  LandMigration.test_an_empty_plot_has_nothing_to_refund (2 assertions)
+PASS  LandMigration.test_an_old_save_with_crops_and_buildings_survives_an_expansion (60 assertions)
+PASS  LandMigration.test_refunding_clears_the_plot_and_pays_exactly_once (5 assertions)
+-- suite: LandExpansion (6 tests)
+PASS  LandExpansion.test_coins_are_refunded_when_the_goods_are_missing (4 assertions)
+PASS  LandExpansion.test_each_expansion_asks_for_more (6 assertions)
+PASS  LandExpansion.test_expanding_grows_a_ring_and_every_crop_and_building_keeps_its_plot (86 assertions)
+PASS  LandExpansion.test_the_first_expansion_asks_for_level_coins_and_goods (7 assertions)
+PASS  LandExpansion.test_the_level_is_the_first_wall (3 assertions)
+PASS  LandExpansion.test_the_new_size_survives_a_save_and_load (9 assertions)
+-- suite: CameraFit (4 tests)
+PASS  CameraFit.test_a_bigger_field_pushes_the_camera_back (2 assertions)
+PASS  CameraFit.test_every_corner_lands_inside_the_picture (24 assertions)
+PASS  CameraFit.test_the_distance_is_capped_at_the_camera_limit (1 assertions)
+PASS  CameraFit.test_the_standard_field_fits_without_touching_the_default_distance (2 assertions)
+-- suite: WorldLayout (7 tests)
+PASS  WorldLayout.test_no_two_props_stand_on_each_other (1252 assertions)
+PASS  WorldLayout.test_nothing_touches_the_tool_column (15 assertions)
+PASS  WorldLayout.test_the_field_is_fully_on_screen_in_the_default_view (10 assertions)
+PASS  WorldLayout.test_the_field_sits_inside_the_safe_rect (10 assertions)
+PASS  WorldLayout.test_the_order_ring_is_whole_and_centred_on_the_barn (20 assertions)
+PASS  WorldLayout.test_the_probe_measures_the_real_screen (4 assertions)
+PASS  WorldLayout.test_the_scarecrow_stands_on_the_field_grid (5 assertions)
+-- suite: PlotBadges (7 tests)
+PASS  PlotBadges.test_a_fertilized_crop_that_is_thirsty_wears_both (1 assertions)
+PASS  PlotBadges.test_a_fertilized_crop_wears_the_feed_mark (1 assertions)
+PASS  PlotBadges.test_a_growing_crop_that_was_not_watered_asks_for_water (1 assertions)
+PASS  PlotBadges.test_a_ripe_crop_wears_no_badge_at_all (1 assertions)
+PASS  PlotBadges.test_a_watered_crop_wears_nothing (1 assertions)
+PASS  PlotBadges.test_an_empty_plot_wears_no_badge (1 assertions)
+PASS  PlotBadges.test_the_farm_refreshes_the_badge_from_the_crop_state (2 assertions)
+-- suite: MissionsList (4 tests)
+PASS  MissionsList.test_the_clip_runs_when_the_rows_change (1 assertions)
+PASS  MissionsList.test_the_hint_follows_the_shared_rule (2 assertions)
+PASS  MissionsList.test_the_hint_has_a_key_in_both_languages (4 assertions)
+PASS  MissionsList.test_the_list_snaps_to_a_card_boundary (2 assertions)
+-- suite: AudioPreview (3 tests)
+PASS  AudioPreview.test_the_click_clip_is_a_real_sound (2 assertions)
+PASS  AudioPreview.test_the_cooldown_blocks_a_second_click_inside_the_window (4 assertions)
+PASS  AudioPreview.test_the_settings_sliders_ask_for_the_preview (2 assertions)
+=== summary: 330 tests, 4243 assertions, 0 failures ===
+RESULT: PASS
+[App] state: seeds={  } items=0 coins=20000 crops=27 items_db=73
+[App] boot ok — locale=ar rtl=true godot=4.8-stable (official)
+WARNING: 4 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 276 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
