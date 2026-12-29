@@ -187,6 +187,60 @@ def identity_check(fp, si, debug_certs):
         errs.append('الختم %s ختم debug keystore معروف — مرفوض'%fp[:16])
     return errs
 
+def v1_cert(path):
+    """(بصمة, subject) لتوقيع JAR القديم (v1) — ده اللي keytool -printcert بيقراه."""
+    try:
+        z=zipfile.ZipFile(path)
+        for n in z.namelist():
+            if n.startswith('META-INF/') and n.upper().endswith(('.RSA','.DSA','.EC')):
+                p7='/tmp/_v1_%d.p7'%os.getpid(); open(p7,'wb').write(z.read(n))
+                pem=subprocess.run(['openssl','pkcs7','-inform','DER','-in',p7,'-print_certs'],capture_output=True).stdout
+                if not pem: return None,''
+                pf='/tmp/_v1_%d.pem'%os.getpid(); open(pf,'wb').write(pem)
+                out=subprocess.run(['openssl','x509','-in',pf,'-noout','-fingerprint','-sha256','-subject'],capture_output=True,text=True).stdout
+                fp=None; subj=''
+                for line in out.splitlines():
+                    if 'Fingerprint=' in line: fp=line.split('=',1)[1].strip().replace(':','').lower()
+                    if line.startswith('subject='): subj=line.split('=',1)[1].strip()
+                return fp,subj
+    except Exception:
+        return None,''
+    return None,''
+
+def signing_views(path, si):
+    """كل الشهادات اللي الـAPK بيحملها، بمكانها: v3 · v2 · v1.
+    الغرض: ما حدش يقرا v1/v2 (المفتاح القديم في سلسلة التدوير) ويقول «التطبيق موقّع debug»."""
+    views={}
+    if si.get('v3'): views['v3']=(si['v3'], si.get('subject') or '')
+    if si.get('v2'):
+        subj=''
+        subs=si.get('lineage_subjects') or []
+        if si.get('lineage') and si['lineage'][0]==si['v2'] and subs: subj=subs[0]
+        views['v2']=(si['v2'], subj)
+    fp,subj=v1_cert(path)
+    if fp: views['v1']=(fp, subj)
+    return views
+
+def third_cert_check(path, si, entry):
+    """أي شهادة مش مدرجة في السجل = وقف. المسموح بس: بصمة الإصدار الحالية
+    وكل اللي مسجّل في sha256_history للتطبيق. الغرض: منع أي شهادة تالتة،
+    ومنع جذر سلسلة مش موثّق."""
+    errs=[]
+    allowed=set()
+    if entry:
+        if entry.get('sha256'): allowed.add(entry['sha256'].lower())
+        for h in (entry.get('sha256_history') or []): allowed.add(h.lower())
+    if not allowed:
+        return errs
+    where={}
+    for k,(f,_s) in signing_views(path, si).items(): where[k]=f
+    for i,f in enumerate(si.get('lineage') or []): where['lineage[%d]'%i]=f.lower()
+    for k in sorted(where):
+        f=(where[k] or '').lower()
+        if f and f not in allowed:
+            errs.append('شهادة مش مدرجة في السجل عند %s (%s) — أي شهادة تالتة توقف النشر'%(k,f[:16]))
+    return errs
+
 def cert_of(path):
     """(بصمة هوية التطبيق, subject) — الهوية من سلسلة التدوير أو موقّع v3."""
     si=signing_info(path)
@@ -609,6 +663,7 @@ def main():
     si=signing_info(a.apk)
     errs.extend(identity_check(fp, si, debug_certs))
     errs.extend(chain_check(si))
+    errs.extend(third_cert_check(a.apk, si, entry))
     if subj and 'Android Debug' in subj: errs.append('المفتاح مفتاح debug (%s)'%subj)
     if a.preset:
         errs.extend(preset_check(a.preset))
@@ -668,6 +723,7 @@ def main():
     print(json.dumps({'package':pkg,'versionCode':vc,'cert':fp,'expected':(entry or {}).get('sha256'),
                       'lineage':si.get('lineage') or [],'v3':si.get('v3'),'v2':si.get('v2'),
                       'lineage_consistent':not chain_check(si),
+                      'signing_views':{k:{'sha256':v[0],'subject':v[1]} for k,v in signing_views(a.apk,si).items()},
                       'subject':subj,'has_tests':(entry or {}).get('has_tests'),
                       'test_proof':info,'ok':not errs,'errors':errs},ensure_ascii=False))
     sys.exit(0 if not errs else 1)
