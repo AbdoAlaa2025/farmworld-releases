@@ -25,6 +25,44 @@ command -v gh >/dev/null || { echo "gh مش موجود — محتاجه للرف
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 
+echo "— بوابة المحاكي (إثبات emu-smoke على نفس الـAPK)"
+# البوابة لازم تتنفذ هنا، في مسار النشر نفسه — مش في سكربت تاني حد بيشغّله لو افتكر.
+# بوابة موجودة ومش بتتنفذ أسوأ من مفيش بوابة: بتدّي طمأنينة كدّابة.
+EMU_GATE="${EMU_GATE:-${FARMWORLD_DIR:-/workspace/farmworld}/tools/emu_gate.sh}"
+[ -f "$EMU_GATE" ] || { echo "::error::بوابة المحاكي مش موجودة: $EMU_GATE" >&2; exit 1; }
+EMU_PROOF="${EMU_PROOF:-${FARMWORLD_DIR:-/workspace/farmworld}/site/emu-proof.json}"
+export EMU_PROOF
+VER_ONLY="${TAG#v}"; VER_ONLY="${VER_ONLY%-vc*}"
+VC_ONLY="${TAG##*-vc}"
+
+# ١) البوابة بتتنفذ فعلًا وبتعرف ترفض: إثبات مزيّف بحالة FAIL لازم يتمسك.
+emu_selftest() {
+  local t; t="$(mktemp -d)"
+  printf '{"status":"FAIL","apk_sha256":"%s","version":"9.9.9","versionCode":"1","verified_at":"%s"}' \
+    "$(sha256sum "$APK" | cut -d' ' -f1)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$t/bad.json"
+  if EMU_PROOF="$t/bad.json" bash "$EMU_GATE" "$APK" "9.9.9" "1" >/dev/null 2>&1; then
+    echo "::error::البوابة مرّرت إثبات مزيّف بحالة FAIL — البوابة مش شغالة" >&2
+    rm -rf "$t"; return 1
+  fi
+  printf '{"status":"PASS","apk_sha256":"%s","version":"9.9.9","versionCode":"1","verified_at":"%s","package":"com.aladdinadv.farmworld","colors":70,"texts":5,"foreground":true}' \
+    "$(sha256sum "$APK" | cut -d' ' -f1)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$t/good.json"
+  if ! EMU_PROOF="$t/good.json" bash "$EMU_GATE" "$APK" "9.9.9" "1" >/dev/null 2>&1; then
+    echo "::error::البوابة رفضت إثبات سليم — البوابة مكسورة" >&2
+    rm -rf "$t"; return 1
+  fi
+  rm -rf "$t"; return 0
+}
+emu_selftest || { echo "::error::بوابة المحاكي مش شغالة — وقفت قبل أي رفع" >&2; exit 1; }
+echo "   اختبار البوابة: بترفض FAIL وبتمرّر PASS"
+
+# ٢) البوابة على الـAPK الحقيقي — مفيش رفع من غيرها.
+if ! bash "$EMU_GATE" "$APK" "$VER_ONLY" "$VC_ONLY"; then
+  echo "EMU-GATE: REFUSED $TAG"
+  echo "::error::بوابة المحاكي رفضت $TAG — مفيش إثبات emu-smoke صالح لنفس الـAPK. مفيش رفع." >&2
+  exit 1
+fi
+echo "EMU-GATE: PASS $TAG · sha256=$(sha256sum "$APK" | cut -d' ' -f1)"
+
 echo "— بوابة وصف الإصدار"
 # شاشة «الجديد في النسخة» بتقرا الوصف. إصدار من غير سطر تغيير = شاشة فاضية عند
 # اللاعب، وده حصل 57 مرة في يوم واحد. البوابة بتقف هنا قبل أي رفع، زي بوابة
