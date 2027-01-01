@@ -78,6 +78,9 @@ jobs:
           # GITHUB_REF_NAME (اسم الفرع) ويفضل الإثبات يقول «labels» بدل 1.4.60،
           # والبوابة ترفض إثبات PASS سليم.
           EMU_VERSION: ${{ inputs.version }}
+          # جودوت بيرسم على Views مش على عناصر أندرويد، فـuiautomator أعمى عنه
+          # (0 nodes على شاشة سليمة). البصمة الداخلية EMU-SCREEN هي البديل.
+          EMU_TEXT_MODE: internal
         with:
           api-level: ${{ inputs.api }}
           target: ${{ inputs.target }}
