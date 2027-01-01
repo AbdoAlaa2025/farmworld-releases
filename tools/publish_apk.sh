@@ -30,7 +30,7 @@ echo "— بوابة المحاكي (إثبات emu-smoke على نفس الـAP
 # بوابة موجودة ومش بتتنفذ أسوأ من مفيش بوابة: بتدّي طمأنينة كدّابة.
 EMU_GATE="${EMU_GATE:-${FARMWORLD_DIR:-/workspace/farmworld}/tools/emu_gate.sh}"
 [ -f "$EMU_GATE" ] || { echo "::error::بوابة المحاكي مش موجودة: $EMU_GATE" >&2; exit 1; }
-EMU_PROOF="${EMU_PROOF:-${FARMWORLD_DIR:-/workspace/farmworld}/site/emu-proof.json}"
+EMU_PROOF="${EMU_PROOF:-$HERE/site/emu-proof.json}"
 export EMU_PROOF
 VER_ONLY="${TAG#v}"; VER_ONLY="${VER_ONLY%-vc*}"
 VC_ONLY="${TAG##*-vc}"
